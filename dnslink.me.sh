@@ -26,7 +26,7 @@ Flux:
 
 Credentials OVH (par priorité):
   a. Variables ENV: OVH_APP_KEY / OVH_APP_SECRET / OVH_CONSUMER_KEY
-  b. cooperative_config.sh (Kind 30800 NOSTR)
+  b. plugin dnslink : « ovh-me env » (configuration coopérative, Kind 30800 NOSTR)
 EOF
     exit 0
 fi
@@ -68,25 +68,21 @@ echo ${MOATS} > ${MY_PATH}/.moats
 echo "## README UPGRADE ${OLD}~${IPFSME}"
 sed -i "s~${OLD}~${IPFSME}~g" ${MY_PATH}/README.md
 
-# ── DNSLINK OVH ───────────────────────────────────────────────────────────────
-OVH_TOOL="${HOME}/.zen/Astroport.ONE/admin/system/ovh.me.sh"
+# ── DNSLINK OVH (plugin astroportd « dnslink » : commande ovh-me) ────────────
+OVH_ME="${OVH_ME:-$(command -v ovh-me 2>/dev/null || true)}"
+ME_ARGS=(); [[ -z "${OVH_COOP:-}" ]] || ME_ARGS=(--coop "$OVH_COOP")
 
-if [[ -x "$OVH_TOOL" ]]; then
+if [[ -n "$OVH_ME" ]]; then
     echo "## IPFS SITE : ${IPFSME}"
-    OVH_ZONE="astroport.one" "$OVH_TOOL" upsert "_dnslink"     "/ipfs/${IPFSME}" || true
-    OVH_ZONE="astroport.one" "$OVH_TOOL" upsert "_dnslink.www" "/ipfs/${IPFSME}" || true
+    "$OVH_ME" "${ME_ARGS[@]}" upsert "_dnslink"     "/ipfs/${IPFSME}" astroport.one || true
+    "$OVH_ME" "${ME_ARGS[@]}" upsert "_dnslink.www" "/ipfs/${IPFSME}" astroport.one || true
 else
-    echo "SKIP DNSLink: ${OVH_TOOL} introuvable"
+    echo "SKIP DNSLink: ovh-me introuvable (~/.zen/astroportd-plugins/install-plugins.sh dnslink)"
 fi
 
-# ── SSL AUTO (Let's Encrypt via OVH DNS challenge) ────────────────────────────
-COOP_SH="${HOME}/.zen/Astroport.ONE/tools/cooperative_config.sh"
-if [[ -z "${OVH_APP_KEY:-}" && -f "$COOP_SH" ]]; then
-    # shellcheck source=/dev/null
-    source "$COOP_SH" 2>/dev/null
-    export OVH_APP_KEY=$(coop_config_get "OVH_APP_KEY" 2>/dev/null) || true
-    export OVH_APP_SECRET=$(coop_config_get "OVH_APP_SECRET" 2>/dev/null) || true
-    export OVH_CONSUMER_KEY=$(coop_config_get "OVH_CONSUMER_KEY" 2>/dev/null) || true
+# ── SSL AUTO (acme.sh + défi DNS OVH) : les identifiants viennent d'ovh-me, jamais d'un argument ──
+if [[ -z "${OVH_APP_KEY:-}" && -n "$OVH_ME" ]]; then
+    eval "$("$OVH_ME" "${ME_ARGS[@]}" env 2>/dev/null)" || true
 fi
 
 if [[ -n "${OVH_APP_KEY:-}" && -n "${OVH_APP_SECRET:-}" && -n "${OVH_CONSUMER_KEY:-}" ]]; then

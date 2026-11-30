@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Architecture — Astroport.ONE</title>
 <script src="libs/p5.min.js"></script>
-<style>
+<style>.cards-arch{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;margin-top:1.2rem;}
 *{margin:0;padding:0;box-sizing:border-box;}
 html{scroll-behavior:smooth;}
 body{background:#050a12;color:#e0f0ff;font-family:'Segoe UI',sans-serif;overflow-x:hidden;}
@@ -208,24 +208,44 @@ body.sp .subnav-in a:hover,body.sp .subnav-in a.on{border-color:#7fd67f;color:#7
 </nav>
 
 <header class="page-header">
-  <h1>L'ARCHITECTURE DE L'ESSAIM</h1>
-  <p class="header-sub">Aucun serveur central : le système d'information d'une constellation Astroport.ONE est <strong>tissé de clefs publiques</strong>. Chaque clef ouvre une couche : réseau, identité, messages, services, monnaie — et se déploie dans l'espace (la grille géographique) et dans le temps (les cycles de la station).</p>
-
-  <p class="header-sub" style="font-size:.85em;opacity:.8"><strong>Bon à savoir.</strong> Les noms de scripts cités ici (<code>_12345.sh</code>, <code>20h12.process.sh</code>…) sont ceux de la première génération d'Astroport.ONE. <strong>astroportd</strong>, le programme unique d'aujourd'hui, garde les mêmes principes : clefs dérivées d'un secret, couches, cycles de 20h12 et règle des 3×1/3. Pour la station actuelle, lisez le <a class="link-hl" href="capitaine.html">guide du Capitaine</a> ou le <a class="link-hl" href="https://github.com/papiche/astroportd/blob/main/docs/GUIDE.md" target="_blank" rel="noopener">guide complet</a>.</p>
+  <h1>L'ARCHITECTURE D'ASTROPORTD</h1>
+  <p class="header-sub">Une station Astroport.ONE, c'est <strong>un seul programme</strong>, <code>astroportd</code>, écrit en Rust. Il remplace le relais, le nœud IPFS, le client Ğ1 et la pile de scripts d'hier. Tout part d'une idée simple : le système est <strong>tissé de clefs publiques</strong>, et la vérité n'est jamais dans une base de données, mais dans des événements signés et des fichiers chiffrés que n'importe quelle station peut rejouer.</p>
+  <p class="header-sub" style="font-size:.85em;opacity:.8">Pour installer ou administrer une station, lisez le <a class="link-hl" href="capitaine.html">guide du Capitaine</a> ; pour les gestes du quotidien, les <a class="link-hl" href="https://papiche.github.io/astroportd/PAS_A_PAS.html" target="_blank" rel="noopener">modes d'emploi pas à pas</a>.</p>
 </header>
 
-<div class="subnav"><div class="subnav-in" id="subnav"><a href="#clefs">CLEFS</a><a href="#couches">COUCHES 3D·4D</a><a href="#geo">GÉOGRAPHIE</a><a href="#temps">TEMPS</a><a href="#eco">ÉCONOMIE</a><a href="#entree">ORIGIN → ẐEN</a></div></div>
+<div class="subnav"><div class="subnav-in" id="subnav"><a href="#programme">UN PROGRAMME</a><a href="#clefs">CLEFS</a><a href="#couches">COUCHES 3D·4D</a><a href="#geo">GÉOGRAPHIE</a><a href="#temps">TEMPS</a><a href="#eco">ÉCONOMIE</a><a href="#entree">ORIGIN → ẐEN</a></div></div>
+
+<!-- ═════════════ 0 · UN SEUL PROGRAMME ═════════════ -->
+<section class="sec" id="programme">
+  <div class="sec-label">// LE PROGRAMME</div>
+  <h2>UN SEUL PROGRAMME, DES MODULES BIEN RANGÉS</h2>
+  <div class="sep"></div>
+  <p><strong>La vérité n'est pas dans la base.</strong> Les identités, les messages, le registre Ğ1-N² et les manifestes sont des événements Nostr signés ; les fichiers sont des blobs chiffrés. La base locale (SQLite) n'est qu'un <strong>cache rejouable</strong> : <code>astroportd replay</code> la reconstruit à froid. Si une station perd son disque, rien d'essentiel n'est perdu avec lui.</p>
+  <div class="cards-arch">
+    <div class="step-card"><h3>🧱 Le socle</h3><p><code>astro-core</code> (formules de clefs, montants entiers, horloge solaire de 20h12), <code>astro-crypto</code> (chiffrement UENC v2, NIP-44/59/98), <code>astro-nostr-proto</code> (événements), <code>astro-db</code> (SQLite, un seul écrivain), <code>astro-erasure</code> (sauvegarde en fragments).</p></div>
+    <div class="step-card"><h3>📡 Le relais</h3><p><code>astro-relay</code> remplace strfry : un relais Nostr avec pare-feu social (authentification NIP-42, cercles d'amis N¹ et N²). Il partage le <strong>même port</strong> que l'API web et le cloud.</p></div>
+    <div class="step-card"><h3>🗄 Le cloud chiffré</h3><p><code>astro-dav</code> sert WebDAV, CardDAV et CalDAV sur un uCloud chiffré avant d'être écrit. <code>astro-facecloud</code> reconnaît les visages, <code>astro-index</code> cherche dans les photos et les documents.</p></div>
+    <div class="step-card"><h3>🕸 Le maillage</h3><p><code>astro-p2p</code> (libp2p) relie les stations, échange les blobs et ouvre les tunnels de services entre amis. <code>astro-sync</code> rejoue les événements et parcourt les cercles N¹/N².</p></div>
+    <div class="step-card"><h3>💶 La monnaie</h3><p><code>astro-economy</code> tient la comptabilité (règle des 3×1/3) et <code>astro-duniter</code> parle à la blockchain Ğ1, à la place de gcli.</p></div>
+    <div class="step-card"><h3>🤖 Les assistants</h3><p><code>astro-bro</code> (mémoire et assistant personnel), <code>astro-plugins</code> (extensions isolées dans une bulle WebAssembly, sans aucun droit par défaut).</p></div>
+    <div class="step-card"><h3>🖥 La façade</h3><p><code>astro-ui</code> : HTTPS automatique, API <code>/api/v1</code> et l'application web (HTML, CSS et JS sans framework). Elle sert aussi l'inscription (<code>/register</code>, <code>/welcome</code>).</p></div>
+    <div class="step-card"><h3>⚙ Le chef d'orchestre</h3><p>Le binaire assemble tout : <code>init</code>, <code>setup</code>, <code>serve</code>, <code>doctor</code>, <code>replay</code>, <code>tunnel</code>, <code>parrainer</code>… et la nuit de 20h12. Ports d'une station : 80, 443 et 4101 (P2P).</p></div>
+  </div>
+  <div class="info-box" style="margin-top:1.5rem;"><h4>CE QUI A DISPARU</h4><p>strfry et son filtre d'écriture (<code>astro-relay</code>), le nœud IPFS Kubo (les blobs vivent sur le disque ; Kubo n'est plus qu'un miroir facultatif en ORIGIN, et il est interdit en ẐEN), le client <code>gcli</code> (<code>astro-duniter</code>), l'API UPassport (<code>astro-ui</code>) et les scripts bash cycliques (des tâches internes du démon).</p></div>
+</section>
+
+<hr>
 
 <!-- ═════════════ 1 · L'ATOME : UN SECRET, DES CLEFS ═════════════ -->
 <section class="sec" id="clefs">
   <div class="sec-label">// L'ATOME</div>
   <h2>UN SECRET, PLUSIEURS CLEFS PUBLIQUES</h2>
   <div class="sep"></div>
-  <p>Un MULTIPASS naît d'un couple secret <code>SALT + PEPPER</code> (le « DISCO », reconstitué par partage de secret SSSS). De lui dérivent, par la même graine, les trois clefs publiques que le reste du système va relier entre elles. La <strong>swarm.key</strong> de la constellation agit comme un sel commun : elle donne le <code>UPLANETNAME</code> qui entre dans la dérivation du portefeuille Ğ1.</p>
-  <p>La même clef NOSTR sert aussi de <strong>login au cloud personnel</strong> : <strong>FaceCloud</strong> (l'interface <code>ucloud.html</code>, avec l'analyse de visages) et le montage <strong>WebDAV</strong> sous <code>/dav</code>. Une requête signée NIP-98 suffit à ouvrir son coffre, chiffré en AES-256-GCM avant d'être confié à IPFS ; pour les clients DAV qui ne savent pas signer, un jeton <code>dav_token</code> sert de mot de passe Basic Auth.</p>
+  <p>Un MULTIPASS naît d'un couple secret <code>SALT + PEPPER</code> (le « DISCO »). De lui dérivent, par la même graine, les trois clefs publiques que le reste du système relie entre elles. La clef de la constellation (<strong>swarm.key</strong>) agit comme un sel commun : elle donne le <code>UPLANETNAME</code> qui isole les clefs d'une constellation de celles d'une autre. Le même couple, dans une autre constellation, donne d'autres clefs.</p>
+  <p>Le secret est protégé par un <strong>partage en trois parts, dont deux suffisent</strong> : la carte imprimée (QR), la station, et les amis (via NIP-59). La clef NOSTR sert aussi de <strong>login au cloud personnel</strong> : une requête signée NIP-98 ouvre le coffre, chiffré en UENC v2 (blocs de 64 Kio, AES-256-GCM ou ChaCha20-Poly1305) avant d'être écrit. Pour les clients WebDAV, CardDAV et CalDAV qui ne savent pas signer, un <strong>jeton d'appareil</strong> sert de mot de passe.</p>
 
   <div class="fig">
-  <svg viewBox="0 0 900 430" role="img" aria-label="Du secret SALT+PEPPER aux clefs NOSTR, Ğ1 et IPNS et au login FaceCloud et DAV, avec la swarm.key comme sel commun">
+  <svg viewBox="0 0 900 430" role="img" aria-label="Du secret SALT+PEPPER aux clefs NOSTR, Ğ1 et IPFS et au login uCloud et DAV, avec la swarm.key comme sel commun">
     <defs>
       <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fil"/></marker>
       <radialGradient id="gl"><stop offset="0" stop-color="#00f5ff" stop-opacity=".35"/><stop offset="1" stop-color="#00f5ff" stop-opacity="0"/></radialGradient>
@@ -235,7 +255,7 @@ body.sp .subnav-in a:hover,body.sp .subnav-in a.on{border-color:#7fd67f;color:#7
       <animate attributeName="stroke-dashoffset" from="0" to="-100" dur="8s" repeatCount="indefinite"/>
     </ellipse>
     <text x="190" y="20" text-anchor="middle" class="svg-t" font-size="12" style="fill:#e8d44d">swarm.key  →  UPLANETNAME</text>
-    <text x="190" y="35" text-anchor="middle" class="svg-d" font-size="11">ORIGIN : 0000…0000  ·  ẐEN : clef de la constellation</text>
+    <text x="190" y="35" text-anchor="middle" class="svg-d" font-size="11">ORIGIN : 64 zéros  ·  ẐEN : SHA-256 de la swarm.key</text>
     <!-- DISCO -->
     <circle cx="190" cy="215" r="80" fill="url(#gl)"/>
     <circle cx="190" cy="215" r="56" fill="#050a12" class="stk" stroke-width="2"/>
@@ -251,32 +271,32 @@ body.sp .subnav-in a:hover,body.sp .subnav-in a.on{border-color:#7fd67f;color:#7
     <g>
       <rect x="470" y="30" width="410" height="80" rx="4" fill="rgba(0,245,255,0.05)" class="stk" stroke-width="1"/>
       <text x="486" y="54" class="svg-t acc" font-size="13" font-weight="700">NOSTR</text>
-      <text x="486" y="74" class="svg-d" font-size="12">NSEC / NPUB → HEX · identité sociale, signe tous les événements</text>
+      <text x="486" y="74" class="svg-d" font-size="12">clef secp256k1 · identité sociale, signe tous les événements</text>
       <text x="486" y="94" class="svg-d" font-size="11">et signe aussi les requêtes de connexion (NIP-98)</text>
     </g>
     <g>
       <rect x="470" y="128" width="410" height="80" rx="4" fill="rgba(0,245,255,0.05)" class="stk" stroke-width="1"/>
-      <text x="486" y="152" class="svg-t acc" font-size="13" font-weight="700">Ğ1 · G1PUBNOSTR</text>
-      <text x="486" y="172" class="svg-d" font-size="12">dunikey → adresse SS58 · portefeuille ẐEN</text>
+      <text x="486" y="152" class="svg-t acc" font-size="13" font-weight="700">Ğ1 · PORTEFEUILLE</text>
+      <text x="486" y="172" class="svg-d" font-size="12">adresse Ğ1 (SS58) · portefeuille Ẑen</text>
       <text x="486" y="192" class="svg-d" font-size="11">dépend de la swarm.key (via UPLANETNAME)</text>
     </g>
     <g>
       <rect x="470" y="226" width="410" height="80" rx="4" fill="rgba(0,245,255,0.05)" class="stk" stroke-width="1"/>
-      <text x="486" y="250" class="svg-t acc" font-size="13" font-weight="700">IPNS · NOSTRNS</text>
-      <text x="486" y="270" class="svg-d" font-size="12">clef IPFS → /ipns/k51… · coffre uDRIVE du MULTIPASS</text>
+      <text x="486" y="250" class="svg-t acc" font-size="13" font-weight="700">IPFS · COFFRE uCLOUD</text>
+      <text x="486" y="270" class="svg-d" font-size="12">clef IPFS (PeerID) · adresse du coffre uCloud chiffré</text>
     </g>
     <g>
       <rect x="470" y="324" width="410" height="86" rx="4" fill="rgba(255,176,0,0.07)" stroke="#ffb000" stroke-width="1"/>
-      <text x="486" y="348" class="svg-t" font-size="13" font-weight="700" style="fill:#ffb000">LOGIN · FaceCloud &amp; DAV</text>
-      <text x="486" y="368" class="svg-d" font-size="12">signature NIP-98 de la clef NOSTR : aucun mot de passe à retenir</text>
-      <text x="486" y="388" class="svg-d" font-size="11">repli Basic Auth <tspan class="svg-t" font-size="11">email:dav_token</tspan> pour les clients DAV classiques</text>
+      <text x="486" y="348" class="svg-t" font-size="13" font-weight="700" style="fill:#ffb000">LOGIN · uCloud &amp; DAV</text>
+      <text x="486" y="368" class="svg-d" font-size="12">signature NIP-98 de la clef NOSTR, ou code PASS (4 à 6 chiffres) chez vous</text>
+      <text x="486" y="388" class="svg-d" font-size="11">jeton d'appareil (Basic Auth) pour DAVx⁵, iPhone, Finder, Windows</text>
     </g>
     <!-- la clef NOSTR sert de login -->
     <path d="M880 70 C 898 70, 898 367, 880 367" fill="none" stroke="#ffb000" stroke-width="1.4" stroke-dasharray="3 4" marker-end="url(#ar)"/>
-    <text x="450" y="424" text-anchor="middle" class="svg-d" font-size="11">Une station a sa propre chaîne : SSH ed25519 → Ğ1 → IPFSNODEID (niveau « Y »)</text>
+    <text x="450" y="424" text-anchor="middle" class="svg-d" font-size="11">Une station a sa propre chaîne : SSH ed25519 → scrypt → graine → PeerID · Ğ1 · Nostr (Y-Level)</text>
   </svg>
   </div>
-  <p class="note">LA STATION : même principe — sa clef SSH ed25519 dérive vers son IPFSNODEID (<code>ssh_to_g1ipfs.py</code>). Quand les deux coïncident, la station est au niveau Y : ce lien prouve que l'accès SSH annoncé appartient bien à cette machine.</p>
+  <p class="note">LA STATION : même principe, avec la clef SSH ed25519 du Capitaine comme racine (<code>astroportd init</code>). La graine maîtresse donne la clef SSH jumelle, le PeerID de la station, sa clef Ğ1 et sa clef Nostr : un seul secret, une identité vérifiable de bout en bout (<code>astroportd ylevel</code>).</p>
 </section>
 
 <hr>
@@ -286,7 +306,7 @@ body.sp .subnav-in a:hover,body.sp .subnav-in a.on{border-color:#7fd67f;color:#7
   <div class="sec-label">// LES COUCHES · 3D ET 4D</div>
   <h2>LE MILLE-FEUILLE DE L'INFORMATION</h2>
   <div class="sep"></div>
-  <p>Cinq plans empilés, <strong>alignés à la verticale</strong> : une même station occupe la même position sur chaque plan, et sa chaîne de clefs les traverse tous. L'axe vertical est la profondeur fonctionnelle, le plan horizontal est l'espace géographique. Lancez le temps : la <strong>quatrième dimension</strong> fait vivre les cycles réels des scripts (heure, nuit de 20h12, semaine de paiement). Faites pivoter la scène à la souris, ou isolez une couche avec la légende.</p>
+  <p>Cinq plans empilés, <strong>alignés à la verticale</strong> : une même station occupe la même position sur chaque plan, et sa chaîne de clefs les traverse tous. L'axe vertical est la profondeur fonctionnelle, le plan horizontal est l'espace géographique. Lancez le temps : la <strong>quatrième dimension</strong> fait vivre les cycles réels du démon (synchronisation, nuit de 20h12, semaine de paiement). Faites pivoter la scène à la souris, ou isolez une couche avec la légende.</p>
 
   <div class="stage">
     <div id="p5holder"></div>
@@ -304,7 +324,7 @@ body.sp .subnav-in a:hover,body.sp .subnav-in a.on{border-color:#7fd67f;color:#7
     </div>
     <ul id="evlog"></ul>
   </div>
-  <p class="note">STATIONS FICTIVES (DÉMO) · LES ÉVÉNEMENTS ET LES CYCLES REPRODUISENT CEUX DES SCRIPTS : _12345.sh, NOSTRCARD.refresh.sh, 20h12.process.sh</p>
+  <p class="note">STATIONS FICTIVES (DÉMO) · LES ÉVÉNEMENTS ET LES CYCLES REPRODUISENT CEUX D'ASTROPORTD : SYNCHRONISATION N¹/N², NUIT DE 20H12, CLÔTURE HEBDOMADAIRE</p>
 
   <div class="layer-list" id="layer-list"></div>
   <div class="info-box" style="margin-top:1rem;"><h4 id="ld-title">TOUTES LES COUCHES</h4><p id="layer-detail">Cliquez une couche pour l'isoler et lire les clefs qui la composent.</p></div>
@@ -320,15 +340,15 @@ body.sp .subnav-in a:hover,body.sp .subnav-in a.on{border-color:#7fd67f;color:#7
   <div class="tabwrap">
   <table class="keytab">
     <tr><th>CLEF</th><th>D'OÙ ELLE VIENT</th><th>CE QU'ELLE OUVRE</th></tr>
-    <tr><td>swarm.key</td><td>Secret partagé de la constellation (PSK libp2p, 32 octets). Non publique.</td><td>Réseau IPFS privé et <code>UPLANETNAME</code>. En mode ORIGIN : <code>000…000</code>, espace d'accueil ouvert.</td></tr>
-    <tr><td>IPFSNODEID</td><td>PeerID libp2p de la station.</td><td>Balise IPNS (<code>12345.json</code>, <code>_MySwarm.moats</code>), tunnels <code>/x/&lt;service&gt;-ID</code>.</td></tr>
-    <tr><td>Y-Level (SSH)</td><td>Clef SSH ed25519 → Ğ1 → IPFS.</td><td>Prouve qu'une clef SSH annoncée appartient à la station ; condition pour être ajoutée aux <code>authorized_keys</code> des capitaines.</td></tr>
-    <tr><td>NODEHEX · NODEG1PUB</td><td>Clefs NOSTR et Ğ1 de la station.</td><td>Événements signés par la station, portefeuille du nœud.</td></tr>
-    <tr><td>MULTIPASS</td><td>Email + DISCO (SALT/PEPPER).</td><td>HEX NOSTR, G1PUBNOSTR (Ğ1), NOSTRNS (IPNS), login FaceCloud/DAV. Porte les <strong>ẐEN détenus (OPEX)</strong> et paie la redevance hebdomadaire.</td></tr>
-    <tr><td>ZenCard</td><td>Créée depuis le MULTIPASS et son GPS.</td><td>Carte ẐEN (<code>.g1pub</code>) du joueur : mémorise l'<strong>historique des ẐEN contribués (CAPEX)</strong>.</td></tr>
-    <tr><td>Capitaine</td><td><code>CAPTAINEMAIL</code> → <code>captainHEX</code>, <code>CAPTAING1PUB</code>.</td><td>Reçoit la PAF (<code>CAPTAIN_DEDICATED</code>), suit les MULTIPASS en NOSTR, transmet la swarm.key aux nouveaux.</td></tr>
-    <tr><td>Portefeuilles coopératifs</td><td><code>UPLANETNAME.&lt;rôle&gt;</code></td><td>TREASURY, RND, ASSETS, CAPITAL, IMPOT, AMORTISSEMENT, SOCIETY, INTRUSION : la règle des 3×1/3.</td></tr>
-    <tr><td>UMAP · SECTOR · REGION</td><td>Cellules géographiques de 0,01°, 0,1° et 1°.</td><td>Une clef NOSTR par cellule : ancrage territorial des données. Les messages aimés y remontent de la UMAP au SECTOR (≥ 3 likes) puis à la REGION (≥ 12 likes).</td></tr>
+    <tr><td>swarm.key</td><td>Secret partagé de la constellation (clef pré-partagée libp2p). Non publique.</td><td>Réseau P2P privé et <code>UPLANETNAME</code> (SHA-256 de la clef). En ORIGIN : 64 zéros, bac à sable ouvert.</td></tr>
+    <tr><td>PeerID</td><td>Graine maîtresse de la station (Y-Level).</td><td>Identité libp2p de la station, tunnels <code>/x/&lt;service&gt;-PeerID</code>, balise de station.</td></tr>
+    <tr><td>Y-Level (SSH)</td><td>Clef SSH ed25519 du Capitaine → SHA-512 → scrypt → graine.</td><td>Une seule racine pour la clef SSH jumelle, le PeerID, la clef Ğ1 et la clef Nostr de la station.</td></tr>
+    <tr><td>Clefs du nœud (NODE)</td><td>Clefs Nostr et Ğ1 de la station.</td><td>Événements signés par la station, portefeuille du nœud (reçoit 1×PAF : le loyer du matériel).</td></tr>
+    <tr><td>MULTIPASS</td><td>Courriel + code PASS → SALT/PEPPER, isolé par constellation.</td><td>Clef Nostr, adresse Ğ1, coffre uCloud, login web et DAV. Porte vos <strong>Ẑen</strong> et paie sa part des frais.</td></tr>
+    <tr><td>Part de secours</td><td>Secret coupé en trois parts (Shamir, 2 sur 3).</td><td>Carte QR imprimée, station, amis (NIP-59) : deux suffisent pour retrouver le compte après une panne.</td></tr>
+    <tr><td>Capitaine</td><td>Son MULTIPASS, créé sur <code>/welcome</code> avec le code d'installation.</td><td>Administre la station (<em>Ma station</em>), reçoit 2×PAF, ouvre les services aux amis, parraine d'autres stations.</td></tr>
+    <tr><td>Portefeuilles coopératifs</td><td><code>UPLANETNAME.&lt;rôle&gt;</code></td><td>Trésorerie, recherche, actifs, impôt, amortissement…, la règle des 3×1/3.</td></tr>
+    <tr><td>UMAP · SECTOR · REGION</td><td>Cellules géographiques de 0,01°, 0,1° et 1° calculées depuis <code>UPLANETNAME</code>.</td><td>Une clef par cellule : ancrage territorial. Une seule station écrit par cellule (le bail géographique).</td></tr>
   </table>
   </div>
 </section>
@@ -340,7 +360,7 @@ body.sp .subnav-in a:hover,body.sp .subnav-in a.on{border-color:#7fd67f;color:#7
   <div class="sec-label">// PLAN 3D · L'ESPACE</div>
   <h2>LA GRILLE GÉOGRAPHIQUE EMPILÉE</h2>
   <div class="sep"></div>
-  <p>Les coordonnées GPS d'un MULTIPASS le rangent dans trois cellules emboîtées. Chaque niveau est un plan de la 3D, et on <strong>monte d'échelle de bas en haut</strong> : du voisinage (UMAP) au secteur, puis à la région. Chaque cellule possède sa propre clef publique, et le contenu <strong>aimé remonte</strong> : à partir de <strong>3 likes</strong> un message entre dans le journal du SECTOR, à partir de <strong>12 likes</strong> dans celui de la REGION. La qualité fait monter, sans modération centrale.</p>
+  <p>La position d'une station la range dans trois cellules emboîtées. Chaque niveau est un plan de la 3D, et on <strong>monte d'échelle de bas en haut</strong> : du voisinage (UMAP, 0,01°, environ 1 km) au secteur, puis à la région. Chaque cellule possède sa propre clef, que <strong>toute station de l'UPlanet sait calculer</strong>. Pour éviter que deux stations publient chacune leur version du même quartier, <strong>une seule écrit par cellule</strong> : le <strong>bail géographique</strong> va d'abord à la machine physiquement présente, puis à la plus ancienne revendication. Une station muette depuis 36 h perd son bail, la suivante le reprend.</p>
   <div class="fig"><svg id="svg-geo" viewBox="0 0 980 560" role="img" aria-label="Trois plans isométriques emboîtés : REGION, SECTOR, UMAP"></svg></div>
 </section>
 
@@ -351,26 +371,26 @@ body.sp .subnav-in a:hover,body.sp .subnav-in a.on{border-color:#7fd67f;color:#7
   <div class="sec-label">// AXE 4D · LE TEMPS</div>
   <h2>LES CYCLES QUI FONT BATTRE LA CONSTELLATION</h2>
   <div class="sep"></div>
-  <p>Rien n'est temps réel permanent : l'essaim respire par cycles. Neuf jours de vie d'une station, avec chaque cycle à sa place. Chaque trait vertical fin est une heure ; le curseur parcourt la fenêtre.</p>
+  <p>Le démon travaille en continu, mais certaines choses se font à heure fixe : la nuit de 20h12 (solaire, calculée pour la longitude de la station) et la clôture de la semaine. Neuf jours de vie d'une station, avec chaque cycle à sa place ; le curseur parcourt la fenêtre.</p>
   <div class="fig"><svg id="svg-time" viewBox="0 0 900 430" role="img" aria-label="Frise de neuf jours : cycle horaire, 20h12 quotidien, paiement hebdomadaire, fenêtres de confiance"></svg></div>
   <div class="grid-3">
-    <div class="step-card"><h3>↻ CHAQUE HEURE</h3><p><code>_12345.sh</code> scanne les pairs IPFS, rafraîchit les balises, lance le backfill NOSTR (jamais deux fois en moins de 50 min) et <code>NOSTRCARD.refresh.sh</code>. Si ce dernier tourne encore au cycle suivant, le Capitaine est prévenu : la station est saturée.</p></div>
-    <div class="step-card"><h3>☾ À 20h12</h3><p>Traitement quotidien : nettoyage de <code>~/.zen/tmp</code> (donc des fichiers secrets temporaires), rafraîchissement des joueurs, <code>backfill --days 1</code>. Une balise de plus de 12 h est considérée morte et retirée du swarm.</p></div>
-    <div class="step-card"><h3>⚖ CHAQUE SEMAINE</h3><p>Tous les 7 jours depuis sa naissance, le MULTIPASS paie sa redevance (NCARD) au portefeuille du Capitaine. La liste de relais (kind 10002) et le suivi du Capitaine (kind 3) sont republiés.</p></div>
+    <div class="step-card"><h3>↻ EN CONTINU</h3><p>Le démon écoute son relais, rejoue les événements dans sa base et parcourt les cercles N¹ et N² à intervalle régulier. La mémoire de BRO fait son balayage « RÊVE » toutes les 30 minutes, les droits des tunnels sont relus toutes les 5 minutes.</p></div>
+    <div class="step-card"><h3>☾ À 20h12</h3><p>Nuit solaire : instantané atomique de la base, purges (événements expirés, invitations échues), sauvegarde chiffrée chez les amis, contrôle d'intégrité des fichiers et vigie « vie privée » du dossier public, puis balise de santé (kind 30850). Une station éteinte rattrape la nuit du jour et celle de la veille.</p></div>
+    <div class="step-card"><h3>⚖ CHAQUE SEMAINE</h3><p>Le lundi, la semaine écoulée est close : la régie règle la charge 3×PAF (1×PAF au nœud, 2×PAF au Capitaine) et répartit le surplus en trois tiers. Une station éteinte rattrape jusqu'à 5 semaines.</p></div>
   </div>
 </section>
 
 <hr>
 
-<!-- ═════════════ ÉCONOMIE : CAPEX / OPEX / OPENCOLLECTIVE ═════════════ -->
+<!-- ═════════════ ÉCONOMIE : PORTEFEUILLES ET COLLECTIFS ═════════════ -->
 <section class="sec" id="eco">
   <div class="sec-label">// LA MONNAIE QUI CIRCULE</div>
-  <h2>CAPEX, OPEX ET COLLECTIFS OPENCOLLECTIVE</h2>
+  <h2>DES PORTEFEUILLES ET DES JETONS POUR TOUS LES COLLECTIFS</h2>
   <div class="sep"></div>
-  <p>Deux clefs, deux mémoires. La <strong>ZenCard</strong> garde l'<strong>historique des ẐEN contribués</strong> à la coopérative : le capital engagé (<strong>CAPEX</strong>). Le <strong>MULTIPASS</strong> porte les <strong>ẐEN détenus</strong>, ceux qui servent à vivre dans l'essaim : le fonctionnement courant (<strong>OPEX</strong>), à commencer par sa redevance hebdomadaire. Entre les deux, un pont avec <a class="link-hl" href="https://opencollective.com/" target="_blank">OpenCollective</a>.</p>
+  <p>Un Ẑen n'est jamais créé à vide : il est <strong>adossé à de la Ğ1 réellement détenue</strong> par la coopérative (1 Ğ1 = 10 Ẑen). Le <strong>MULTIPASS</strong> est votre portefeuille de tous les jours : il garde vos Ẑen et paie votre part des frais de la station chaque semaine. UPlanet ajoute des <strong>portefeuilles de comptabilité</strong> : n'importe quelle association peut y émettre ses propres jetons. Entre l'euro et ces portefeuilles, un pont avec <a class="link-hl" href="https://opencollective.com/" target="_blank">OpenCollective</a>.</p>
 
   <div class="fig">
-  <svg viewBox="0 0 900 360" role="img" aria-label="OpenCollective alimente la ZenCard (CAPEX) et le MULTIPASS (OPEX) ; le MULTIPASS paie le Capitaine, qui répartit en trois tiers">
+  <svg viewBox="0 0 900 360" role="img" aria-label="OpenCollective alimente le Ğ1 maître et le MULTIPASS ; le MULTIPASS paie le Capitaine, qui répartit en trois tiers">
     <defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fil"/></marker></defs>
     <g>
       <rect x="20" y="110" width="190" height="120" rx="6" fill="rgba(79,124,255,0.08)" stroke="#6f8fff" stroke-width="1.4"/>
@@ -385,40 +405,40 @@ body.sp .subnav-in a:hover,body.sp .subnav-in a.on{border-color:#7fd67f;color:#7
     <text x="20" y="92" class="svg-d" font-size="11">(OC2UPlanet) →</text>
     <g>
       <rect x="340" y="20" width="230" height="100" rx="6" fill="rgba(0,245,255,0.05)" class="stk" stroke-width="1.4"/>
-      <text x="356" y="50" class="svg-t acc" font-size="14" font-weight="700">ZENCARD · CAPEX</text>
-      <text x="356" y="72" class="svg-d" font-size="12">historique des ẐEN contribués</text>
-      <text x="356" y="92" class="svg-d" font-size="11">le capital engagé dans la coopérative</text>
+      <text x="356" y="50" class="svg-t acc" font-size="14" font-weight="700">Ğ1 MAÎTRE · ADOSSEMENT</text>
+      <text x="356" y="72" class="svg-d" font-size="12">chaque Ẑen repose sur de la Ğ1 détenue</text>
+      <text x="356" y="92" class="svg-d" font-size="11">1 Ğ1 = 10 Ẑen ; en ẐEN, 1 Ẑen = 1 €</text>
     </g>
     <g>
       <rect x="340" y="220" width="230" height="100" rx="6" fill="rgba(0,245,255,0.05)" class="stk" stroke-width="1.4"/>
-      <text x="356" y="250" class="svg-t acc" font-size="14" font-weight="700">MULTIPASS · OPEX</text>
-      <text x="356" y="272" class="svg-d" font-size="12">ẐEN détenus</text>
-      <text x="356" y="292" class="svg-d" font-size="11">le fonctionnement courant, la redevance</text>
+      <text x="356" y="250" class="svg-t acc" font-size="14" font-weight="700">MULTIPASS · PORTEFEUILLE</text>
+      <text x="356" y="272" class="svg-d" font-size="12">mes ẐEN</text>
+      <text x="356" y="292" class="svg-d" font-size="11">pour payer ma part des frais</text>
     </g>
     <path d="M455 120 L455 218" fill="none" stroke="#e8d44d" stroke-width="1.3" stroke-dasharray="3 4"/>
     <path d="M570 270 L 650 270" fill="none" stroke="#ff4488" stroke-width="1.8" marker-end="url(#ar2)"/>
     <text x="574" y="258" class="svg-d" font-size="11" style="fill:#ff4488">chaque semaine</text>
     <g>
       <rect x="650" y="220" width="230" height="100" rx="6" fill="rgba(255,68,136,0.07)" stroke="#ff4488" stroke-width="1.4"/>
-      <text x="666" y="250" class="svg-t" font-size="14" font-weight="700" style="fill:#ff4488">CAPTAIN_DEDICATED</text>
-      <text x="666" y="272" class="svg-d" font-size="12">reçoit la PAF (NCARD)</text>
-      <text x="666" y="292" class="svg-d" font-size="11">puis répartit en trois tiers</text>
+      <text x="666" y="250" class="svg-t" font-size="14" font-weight="700" style="fill:#ff4488">CAPITAINE + NODE</text>
+      <text x="666" y="272" class="svg-d" font-size="12">2×PAF au Capitaine, 1×PAF au nœud</text>
+      <text x="666" y="292" class="svg-d" font-size="11">puis le surplus en trois tiers</text>
     </g>
     <path d="M765 220 L765 150" fill="none" stroke="#ff4488" stroke-width="1.6" marker-end="url(#ar2)"/>
     <g font-family="Courier New, monospace" font-size="12">
-      <rect x="650" y="60" width="70" height="40" rx="4" fill="rgba(255,176,0,0.12)" stroke="#ffb000"/><text x="685" y="84" text-anchor="middle" style="fill:#ffb000">TREASURY</text>
-      <rect x="735" y="60" width="60" height="40" rx="4" fill="rgba(255,176,0,0.12)" stroke="#ffb000"/><text x="765" y="84" text-anchor="middle" style="fill:#ffb000">RND</text>
-      <rect x="810" y="60" width="70" height="40" rx="4" fill="rgba(255,176,0,0.12)" stroke="#ffb000"/><text x="845" y="84" text-anchor="middle" style="fill:#ffb000">ASSETS</text>
+      <rect x="650" y="60" width="70" height="40" rx="4" fill="rgba(255,176,0,0.12)" stroke="#ffb000"/><text x="685" y="84" text-anchor="middle" style="font-size:10px;fill:#ffb000">TRÉSORERIE</text>
+      <rect x="735" y="60" width="60" height="40" rx="4" fill="rgba(255,176,0,0.12)" stroke="#ffb000"/><text x="765" y="84" text-anchor="middle" style="font-size:10px;fill:#ffb000">RECHERCHE</text>
+      <rect x="810" y="60" width="70" height="40" rx="4" fill="rgba(255,176,0,0.12)" stroke="#ffb000"/><text x="845" y="84" text-anchor="middle" style="font-size:10px;fill:#ffb000">ACTIFS</text>
     </g>
     <text x="765" y="130" text-anchor="middle" class="svg-d" font-size="11">règle des 3 × 1/3</text>
-    <text x="450" y="352" text-anchor="middle" class="svg-d" font-size="11">Le tout adossé à la Ğ1 (Duniter v2s) : 1 ẐEN = 1 € en production UPlanet.</text>
+    <text x="450" y="352" text-anchor="middle" class="svg-d" font-size="11">Le tout adossé à la Ğ1 (Duniter v2s) : 1 Ẑen = 1 € en production, 1 Ẑen = 0,1 Ğ1 en ORIGIN.</text>
   </svg>
   </div>
 
   <div class="grid-3">
-    <div class="step-card"><h3>🏛 CAPEX · ZenCard</h3><p>Chaque ẐEN contribué à la coopérative reste inscrit dans l'historique de la ZenCard. C'est la mémoire de ce que chacun a mis au pot commun.</p></div>
-    <div class="step-card"><h3>⚙ OPEX · MULTIPASS</h3><p>Les ẐEN du MULTIPASS se dépensent : redevance hebdomadaire au Capitaine, likes (1 ẐEN = 1 like), services de l'essaim. Un solde trop bas déclenche un avertissement avant toute conséquence.</p></div>
-    <div class="step-card"><h3>🤝 Tout collectif OpenCollective</h3><p>Le pont n'est pas lié à un collectif unique : le slug et la correspondance des paliers avec les catégories (satellite, constellation, labo, cloud) sont configurables. Une autre coopérative peut brancher son propre collectif.</p></div>
+    <div class="step-card"><h3>🏛 Ğ1 maître · l'adossement</h3><p>Un don en euros ou un virement en Ğ1 alimente la coopérative ; la station ne crédite en Ẑen que ce que la Ğ1 détenue couvre. Dons simples en crédit d'usage, paliers infrastructure en part sociale, paliers labo en recherche.</p></div>
+    <div class="step-card"><h3>👛 MULTIPASS · mon portefeuille</h3><p>Les ẐEN du MULTIPASS se dépensent : loyer hebdomadaire de la station, likes (1 Ẑen = 1 like), micro-dons, services du réseau. Les montants sont des entiers en centimes : jamais de virgule flottante dans les comptes.</p></div>
+    <div class="step-card"><h3>🤝 Tout collectif OpenCollective</h3><p>Le pont n'est pas lié à un collectif unique : une autre coopérative peut brancher le sien, et toute association peut émettre ses jetons dans un portefeuille de comptabilité UPlanet, pour ses adhésions, ses bons d'échange ou ses heures de bénévolat.</p></div>
   </div>
 </section>
 
@@ -429,19 +449,19 @@ body.sp .subnav-in a:hover,body.sp .subnav-in a.on{border-color:#7fd67f;color:#7
   <div class="sec-label">// LA PORTE D'ENTRÉE</div>
   <h2>D'ORIGIN À ẐEN : ENTRER DANS UNE CONSTELLATION</h2>
   <div class="sep"></div>
-  <p>Une nouvelle machine installée par la communauté démarre en <strong>ORIGIN</strong>, l'espace d'accueil d'UPlanet (swarm.key à zéros). Elle devient membre d'une constellation ẐEN le jour où un Capitaine l'y invite en lui transmettant la clef de l'essaim.</p>
+  <p>Une station neuve démarre en <strong>ORIGIN</strong>, le bac à sable ouvert d'UPlanet (pas de <code>swarm.key</code>). Elle devient membre d'une constellation ẐEN le jour où un Capitaine l'y parraine. Un même programme peut servir plusieurs plans à la fois (<code>astroportd planes</code>) ; un plan privé ne verse jamais vers ORIGIN.</p>
   <div class="grid-3">
-    <div class="step-card"><h3><span class="num">1</span> Installation</h3><p>La machine s'installe en ORIGIN, crée son MULTIPASS et publie sa balise IPNS (<code>12345.json</code>).</p></div>
-    <div class="step-card"><h3><span class="num">2</span> Détection</h3><p>Les stations du swarm voient apparaître la balise. Les 12345.json venus d'un pair sont non fiables : chaque station vérifie son <code>_MySwarm.moats</code> (<code>is_astroport_node</code>), y compris pour les stations annoncées de proche en proche.</p></div>
-    <div class="step-card"><h3><span class="num">3</span> Alerte Capitaine</h3><p>Le Capitaine reçoit un email : hostname, capitaine de la machine, mode ORIGIN, Power-Score, services partagés. Une seule notification par station.</p></div>
-    <div class="step-card"><h3><span class="num">4</span> Évaluation</h3><p>Le Capitaine rencontre le propriétaire (NOSTR ou email) et évalue la machine et son capitaine : puissance, fiabilité, PAF négociée et contrôlée avec PowerJoular.</p></div>
-    <div class="step-card"><h3><span class="num">5</span> Passage en ẐEN</h3><p>La swarm.key de la constellation est transmise. Le nouvel arrivant lance <code>zen_join.beta.sh</code> : ses comptes ORIGIN sont nettoyés, la clef ẐEN installée, ses portefeuilles coopératifs initialisés.</p></div>
-    <div class="step-card"><h3><span class="num">6</span> Membre de l'essaim</h3><p>Sa station rejoint le réseau privé, ses événements sont synchronisés, ses services partagés par tunnels <code>/x/</code>. Son capitaine peut, à son tour, être vouché par ses pairs.</p></div>
+    <div class="step-card"><h3><span class="num">1</span> Installation</h3><p><code>install.sh</code> puis <code>astroportd setup</code> : nom de la station, domaine, ports, position. Le HTTPS s'obtient tout seul.</p></div>
+    <div class="step-card"><h3><span class="num">2</span> Compte Capitaine</h3><p>Sur la page <code>/welcome</code>, avec le code d'installation écrit dans le journal : le Capitaine crée son MULTIPASS.</p></div>
+    <div class="step-card"><h3><span class="num">3</span> Balise</h3><p>La station publie sa balise de santé (kind 30850) : places, position à 1 km près, matériel, adresse d'inscription. Elle apparaît dans l'annuaire <code>/api/v1/stations</code> et sur la <a class="link-hl" href="https://map.astroport.one" target="_blank" rel="noopener">carte</a>.</p></div>
+    <div class="step-card"><h3><span class="num">4</span> Parrainage</h3><p>Le Capitaine d'une constellation lance <code>astroportd parrainer</code> : le jeton porte la constellation, la <code>swarm.key</code> (chiffrée) et le premier contact P2P.</p></div>
+    <div class="step-card"><h3><span class="num">5</span> Passage en ẐEN</h3><p>Le nouvel arrivant installe avec <code>--join JETON</code>. Ses clefs sont dérivées avec le <code>UPLANETNAME</code> de la constellation, qui n'a plus rien à voir avec ORIGIN.</p></div>
+    <div class="step-card"><h3><span class="num">6</span> Membre du réseau</h3><p>La station rejoint le réseau P2P privé, synchronise les cercles N¹/N² et peut partager ses services par tunnels avec ses amis.</p></div>
   </div>
 
   <div class="info-box" style="margin-top:2rem;">
-    <h4>GARDE-FOUS D'UNE CONSTELLATION OUVERTE AUX PAIRS</h4>
-    <p>Un pair du swarm ne doit pas pouvoir se faire passer pour un capitaine fondateur. Les événements <strong>kind 3</strong> (suivis), <strong>30800</strong> (DID) et <strong>30850</strong> (santé économique) sont donc toujours importés avec vérification de signature, même quand la synchronisation tourne en mode rapide. Ces événements décident quelles clefs SSH sont acceptées : confiance à deux sauts, depuis les capitaines fondateurs, avec quorum et réciprocité au deuxième saut.</p>
+    <h4>GARDE-FOUS</h4>
+    <p>Chaque événement est vérifié par sa signature. L'écriture sur un relais est réservée au cercle d'amis N¹ et N² (authentification NIP-42, NIP-98 pour l'API). Le registre Ğ1-N² (kind 30852) enchaîne ses transactions par <code>prev</code> : une tentative de fork gèle le compte. Entre deux plans, une station ne sert que les fichiers que sa base référence.</p>
   </div>
 </section>
 
@@ -471,15 +491,15 @@ function closeMenu(){
 /* ═════════ DONNÉES DES COUCHES ═════════ */
 const LAYERS=[
   {k:'net', name:'RÉSEAU', col:'#00f5ff', short:'libp2p · swarm.key',
-   desc:'IPFS/libp2p : chaque station est un pair identifié par son IPFSNODEID. Les balises IPNS (12345.json) se découvrent de proche en proche. En ORIGIN la swarm.key est à zéros ; en ẐEN, la clef de la constellation ferme l\'essaim.'},
+   desc:'libp2p : chaque station est un pair identifié par son PeerID (port 4101). Les stations se découvrent par les balises (kind 30850), le mDNS sur le réseau local et les invitations des Capitaines. En ORIGIN la swarm.key est à zéros ; en ẐEN, la clef de la constellation ferme le réseau (PSK libp2p).'},
   {k:'id',  name:'IDENTITÉS', col:'#00ff88', short:'clefs publiques',
-   desc:'La clef de la station (niveau Y : SSH → Ğ1 → IPFS) et les MULTIPASS qui lui sont rattachés : chacun porte un HEX NOSTR, une adresse Ğ1 et une clef IPNS dérivés du même DISCO.'},
-  {k:'nos', name:'NOSTR', col:'#a78bfa', short:'relais · événements',
-   desc:'Chaque station héberge un relais strfry. backfill_constellation.sh réplique les événements entre relais (WebSocket ou tunnel P2P). Kind 3, 30800 et 30850 sont toujours vérifiés par signature.'},
-  {k:'svc', name:'DRAGONS', col:'#ffb000', short:'services /x/',
-   desc:'DRAGON_p2p_ssh.sh publie les services locaux (Ollama, ComfyUI, Qdrant, Nextcloud, SSH…) par tunnels ipfs p2p /x/<service>-IPFSNODEID, qui traversent les box des habitants sans ouvrir de port. Le cloud personnel (FaceCloud, WebDAV /dav) est annoncé par cloud_dav_url dans le 12345.json.'},
+   desc:'La clef de la station (Y-Level : SSH → graine → PeerID, Ğ1, Nostr) et les MULTIPASS qu\'elle héberge : chacun porte une clef Nostr, une adresse Ğ1 et une clef IPFS dérivées du même secret, isolées par constellation.'},
+  {k:'nos', name:'NOSTR', col:'#a78bfa', short:'relais · cercles N¹/N²',
+   desc:'Chaque station embarque son relais Nostr (astro-relay), sur le même port que le web. Le pare-feu social n\'admet l\'écriture que du cercle d\'amis N¹ et des amis de leurs amis N² ; seuls les messages chiffrés pour un compte hébergé (NIP-59) entrent toujours. Le crawl N¹/N² réplique les événements entre stations.'},
+  {k:'svc', name:'DRAGONS', col:'#ffb000', short:'tunnels /x/',
+   desc:'Les tunnels DRAGON /x/<service>-<PeerID> partagent un service d\'une station avec un ami (IA locale Ollama, indexation, visio…) sans ouvrir de port. Le Capitaine décide, service par service, qui y a accès ; SSH reste fermé par défaut, sauf en ORIGIN. Le cloud personnel (uCloud, WebDAV sur /dav) et FaceCloud tournent dans le démon lui-même.'},
   {k:'eco', name:'ÉCONOMIE', col:'#ff4488', short:'ẐEN · Ğ1',
-   desc:'La ZenCard garde l\'historique des ẐEN contribués (CAPEX), le MULTIPASS les ẐEN détenus (OPEX) : c\'est lui qui paie chaque semaine sa redevance au portefeuille du Capitaine. La coopérative répartit en trois tiers (TREASURY, RND, ASSETS), sur la blockchain Duniter v2s (Ğ1). Compatible avec tout collectif OpenCollective.'}
+   desc:'Le MULTIPASS porte les Ẑen et paie sa part des frais de la station. Chaque semaine, la régie règle la charge 3×PAF (1×PAF au nœud, 2×PAF au Capitaine), puis répartit le surplus en trois tiers (trésorerie, recherche, actifs), sur la blockchain Duniter v2s (Ğ1). En cas de coupure de Duniter, ISLAND-1 tient des promesses Ğ1 réglées au retour. Compatible avec tout collectif OpenCollective, et toute association peut y émettre ses jetons.'}
 ];
 const NL=LAYERS.length, GAP=84, S=265;
 
@@ -493,7 +513,7 @@ const ST=[
   {n:'NOUVEAU', x: .86,z: .66,new:1,        id:'12D3Koo…nouveau'}
 ];
 const CAP=0, NEW=ST.length-1;
-const SERVICES=['ollama','comfyui','qdrant','nextcloud','ssh','strfry'];
+const SERVICES=['ollama','ai-index','comfyui','visio','ssh','dav'];
 
 /* MULTIPASS autour de chaque station (positions déterministes) */
 const MPS=[];
@@ -570,7 +590,7 @@ function fire(ev){
   switch(ev.k){
     case 'scan':
       for(let i=0;i<ST.length;i++){ if(ST[i].new&&newState==='origin'&&i!==NEW) continue; spawnRipple(0,ST[i].x,ST[i].z,LAYERS[0].col); }
-      if(speed<=3||hh%6===0) logEv('↻ cycle horaire : scan du swarm → backfill → refresh des MULTIPASS');
+      if(speed<=3||hh%6===0) logEv('↻ synchronisation N¹/N² : découverte des pairs → rejeu des événements → réplication des fichiers');
       break;
     case 'sync':
       EDGES.forEach(e=>{
@@ -583,25 +603,25 @@ function fire(ev){
       break;
     case 'nightly':
       for(let l=0;l<NL;l++) setTimeout(()=>{flash[l]=1;},l*160);
-      logEv('☾ 20h12 : nettoyage ~/.zen/tmp · DRAGON relancé · backfill --days 1');
+      logEv('☾ 20h12 solaire : instantané de la base · purges · sauvegarde chez les amis · balise de santé');
       for(let i=0;i<NEW;i++) SVCS.filter(s=>s.st===i).forEach(s=>spawnRipple(3,s.x,s.z,LAYERS[3].col));
       break;
     case 'pay':
       MPS.forEach((m,i)=>{
         setTimeout(()=>spawnSeg({l:1,x:m.x,z:m.z},{l:4,x:ST[CAP].x,z:ST[CAP].z},LAYERS[4].col,2.0,4),i*90);
       });
-      logEv('⚖ J7 : redevance hebdomadaire des MULTIPASS → portefeuille du Capitaine');
+      logEv('⚖ fin de semaine : loyers encaissés → 1×PAF au nœud, 2×PAF au Capitaine, surplus en trois tiers');
       break;
     case 'detect':
       spawnRipple(0,ST[NEW].x,ST[NEW].z,'#ffffff'); spawnRipple(0,ST[NEW].x,ST[NEW].z,LAYERS[0].col);
       spawnSeg({l:0,x:ST[NEW].x,z:ST[NEW].z},{l:0,x:ST[CAP].x,z:ST[CAP].z},'#ffffff',2.0,5);
       setTimeout(()=>spawnSeg({l:0,x:ST[CAP].x,z:ST[CAP].z},{l:1,x:ST[CAP].x,z:ST[CAP].z},'#ffffff',1.2,5),1500);
-      logEv('🛰 nouvelle machine détectée (ORIGIN) → alerte envoyée au Capitaine');
+      logEv('🛰 nouvelle station en ORIGIN : sa balise (30850) apparaît dans l\'annuaire');
       break;
     case 'key':
       spawnSeg({l:0,x:ST[CAP].x,z:ST[CAP].z},{l:0,x:ST[NEW].x,z:ST[NEW].z},'#e8d44d',2.2,6);
       setTimeout(()=>{ newState='zen'; flash[0]=1; spawnRipple(0,ST[NEW].x,ST[NEW].z,'#e8d44d'); },2000);
-      logEv('🔑 swarm.key transmise → zen_join : la machine passe de ORIGIN à ẐEN');
+      logEv('🔑 jeton de parrainage (astroportd parrainer) : la station passe de ORIGIN à ẐEN');
       break;
   }
 }
@@ -729,7 +749,7 @@ function drawLayer(l,pal){
       const r=(s.hub?9:6.5)*pp.s;
       if(origin){ noFill(); stroke(255,255,255,170*a); strokeWeight(1.6); drawingContext.setLineDash([3,3]); circle(pp.x,pp.y,r*2.2); drawingContext.setLineDash([]); }
       else{ fill(hexA(L.col,.85*a)); stroke(255,255,255,120*a); strokeWeight(1); circle(pp.x,pp.y,r*2); }
-      hit.push({x:pp.x,y:pp.y,r:r+6,lines:[s.n+(s.cap?' · CAPITAINE':''),'IPFSNODEID '+s.id,origin?'swarm.key : ORIGIN (000…000)':'swarm.key : constellation ẐEN'],col:L.col});
+      hit.push({x:pp.x,y:pp.y,r:r+6,lines:[s.n+(s.cap?' · CAPITAINE':''),'PeerID '+s.id,origin?'swarm.key : ORIGIN (000…000)':'swarm.key : constellation ẐEN'],col:L.col});
     });
   }
   if(l===1){
@@ -742,7 +762,7 @@ function drawLayer(l,pal){
     ST.forEach(s=>{
       if(s.new&&newState==='origin') return;
       const p=P(s.x,y,s.z); noFill(); stroke(hexA(L.col,.95*a)); strokeWeight(2); circle(p.x,p.y,(s.hub?10:8)*p.s*2);
-      hit.push({x:p.x,y:p.y,r:12,lines:['Clef de station '+s.n,'niveau Y : SSH ed25519 → Ğ1 → '+s.id],col:L.col});
+      hit.push({x:p.x,y:p.y,r:12,lines:['Clef de station '+s.n,'Y-Level : SSH ed25519 → graine → '+s.id],col:L.col});
     });
   }
   if(l===2){
@@ -754,7 +774,7 @@ function drawLayer(l,pal){
       const p=P(s.x,y,s.z), r=(s.hub?9:7)*p.s;
       fill(hexA(L.col,.9*a)); stroke(255,255,255,90*a); strokeWeight(1);
       quad(p.x,p.y-r,p.x+r,p.y,p.x,p.y+r,p.x-r,p.y);
-      hit.push({x:p.x,y:p.y,r:r+4,lines:['Relais strfry · '+s.n,'ws://…:7777 · backfill N²','kinds 3 / 30800 / 30850 vérifiés'],col:L.col});
+      hit.push({x:p.x,y:p.y,r:r+4,lines:['Relais astro-relay · '+s.n,'même port que le web · pare-feu N¹/N²','événements signés, rejouables (replay)'],col:L.col});
     });
   }
   if(l===3){
@@ -781,7 +801,7 @@ function drawLayer(l,pal){
       const p=P(s.x,y,s.z); const big=s.cap;
       fill(hexA(L.col,(big?.95:.55)*a)); stroke(255,255,255,100*a); strokeWeight(1);
       circle(p.x,p.y,(big?13:6)*p.s*2);
-      if(big) hit.push({x:p.x,y:p.y,r:14,lines:['CAPTAIN_DEDICATED · '+s.n,'perçoit la PAF des MULTIPASS','répartition TREASURY · RND · ASSETS'],col:L.col});
+      if(big) hit.push({x:p.x,y:p.y,r:14,lines:['MULTIPASS du Capitaine · '+s.n,'2×PAF par semaine (1×PAF au nœud)','surplus : trésorerie · recherche · actifs'],col:L.col});
       else hit.push({x:p.x,y:p.y,r:8,lines:['Portefeuille nœud · '+s.n,'NODEG1PUB'],col:L.col});
     });
   }
@@ -884,8 +904,8 @@ function drawTooltip(){
   /* du plus bas (voisinage) au plus haut (région) */
   const levels=[
     {name:'UMAP',   unit:'0,01°', km:'≈ 1,1 km', key:'HEX de la UMAP', sub:'tout ce qui se passe dans le voisinage', cx:410, cy:420, n:4, hi:[1,1], col:'#00ff88'},
-    {name:'SECTOR', unit:'0,1°',  km:'≈ 11 km',  key:'SECTORHEX',      sub:'journal des messages ≥ 3 likes de la zone', cx:410, cy:265, n:4, hi:[2,1], col:'#ffb000'},
-    {name:'REGION', unit:'1°',    km:'≈ 111 km', key:'REGIONHEX',      sub:'journal des contenus ≥ 12 likes de la région', cx:410, cy:110, n:4, hi:[1,2], col:'#ff4488'}
+    {name:'SECTOR', unit:'0,1°',  km:'≈ 11 km',  key:'SECTORHEX',      sub:'le secteur : un quartier élargi à 11 km', cx:410, cy:265, n:4, hi:[2,1], col:'#ffb000'},
+    {name:'REGION', unit:'1°',    km:'≈ 111 km', key:'REGIONHEX',      sub:'la région : une zone de 111 km', cx:410, cy:110, n:4, hi:[1,2], col:'#ff4488'}
   ];
   function iso(L,i,j,u,v){ const gi=i+u-L.n/2, gj=j+v-L.n/2; return [L.cx+(gi-gj)*TW/2, L.cy+(gi+gj)*TH/2]; }
   function diamond(L,i,j){ return [iso(L,i,j,0,0),iso(L,i,j,1,0),iso(L,i,j,1,1),iso(L,i,j,0,1)].map(p=>p.join(',')).join(' '); }
@@ -923,26 +943,26 @@ function drawTooltip(){
       el('animateMotion',{dur:'2.6s',begin:(d*.85)+'s',repeatCount:'indefinite',path:'M'+x+','+y0+' L'+x+','+(y1+4)},c);
       el('animate',{attributeName:'opacity',values:'0;1;1;0',dur:'2.6s',begin:(d*.85)+'s',repeatCount:'indefinite'},c);
     }
-    txt(x-14,(y0+y1)/2-6,'♥ '+label,{'class':'svg-t','font-size':14,'font-weight':700,'text-anchor':'end',fill:col});
-    txt(x-14,(y0+y1)/2+12,'remonte vers '+B.name,{'class':'svg-d','font-size':11,'text-anchor':'end'});
+    txt(x-14,(y0+y1)/2-6,label,{'class':'svg-t','font-size':14,'font-weight':700,'text-anchor':'end',fill:col});
+    txt(x-14,(y0+y1)/2+12,'contenu dans '+B.name,{'class':'svg-d','font-size':11,'text-anchor':'end'});
   }
-  climb(0,'≥ 3 likes','#ffb000');
-  climb(1,'≥ 12 likes','#ff4488');
+  climb(0,'élargir','#ffb000');
+  climb(1,'élargir','#ff4488');
 
-  /* station épinglée sur la cellule UMAP, avec ses trois likes */
+  /* station épinglée sur sa cellule UMAP */
   const U=levels[0]; const c=iso(U,U.hi[0],U.hi[1],.5,.5);
   const pin=el('g',{});
   el('circle',{cx:c[0],cy:c[1],r:7,fill:'#ffffff'},pin);
   const ring=el('circle',{cx:c[0],cy:c[1],r:7,fill:'none',stroke:'#ffffff','stroke-width':1.5},pin);
   el('animate',{attributeName:'r',from:7,to:26,dur:'2.4s',repeatCount:'indefinite'},ring);
   el('animate',{attributeName:'stroke-opacity',from:.9,to:0,dur:'2.4s',repeatCount:'indefinite'},ring);
-  txt(c[0]+14,c[1]-14,'MULTIPASS · GPS  ♥ ♥ ♥',{'class':'svg-t','font-size':11,fill:'#fff'},pin);
+  txt(c[0]+14,c[1]-14,'STATION · UMAP déclarée',{'class':'svg-t','font-size':11,fill:'#fff'},pin);
 
   /* axe d'échelle */
   el('line',{x1:50,y1:500,x2:50,y2:70,stroke:'#e0f0ff','stroke-opacity':.4,'stroke-width':1.2});
   el('polygon',{points:'44,80 56,80 50,64',fill:'#e0f0ff','fill-opacity':.5});
-  txt(36,290,'ÉCHELLE ×10 à chaque plan : on monte du voisinage vers la région',{'class':'svg-d','font-size':11,transform:'rotate(-90 36 290)','text-anchor':'middle'});
-  txt(490,545,'Le plan du dessous tient tout entier dans la cellule surlignée du plan du dessus. Les documents collaboratifs (commons) restent à la UMAP, republiés dès 3 likes.',{'class':'svg-d','font-size':11,'text-anchor':'middle'});
+  txt(36,290,'ÉCHELLE ×10 à chaque plan : du voisinage vers la région',{'class':'svg-d','font-size':11,transform:'rotate(-90 36 290)','text-anchor':'middle'});
+  txt(490,545,'Le plan du dessous tient tout entier dans la cellule surlignée du plan du dessus. La position gardée est toujours arrondie au centre de la case UMAP.',{'class':'svg-d','font-size':11,'text-anchor':'middle'});
 })();
 
 /* ═════════ SVG 4D TEMPS ═════════ */
@@ -960,7 +980,7 @@ function drawTooltip(){
   /* couloir : heure */
   T(8,104,'HEURE',{'class':'svg-t','font-size':11,fill:'#00f5ff'});
   for(let h=0;h<H;h++) el('line',{x1:X(h),y1:90,x2:X(h),y2:(h%24===0?116:106),stroke:'#00f5ff','stroke-opacity':h%24===0?.9:.55,'stroke-width':h%24===0?1.4:1});
-  T(X(2),82,'scan swarm · backfill · NOSTRCARD.refresh (chaque heure)',{'font-size':11,fill:'#00f5ff'});
+  T(X(2),82,'synchronisation N¹/N² · réplication (en continu)',{'font-size':11,fill:'#00f5ff'});
   /* couloir : jour 20h12 */
   T(8,174,'20h12',{'class':'svg-t','font-size':11,fill:'#a78bfa'});
   for(let d=0;d<9;d++){
@@ -968,13 +988,13 @@ function drawTooltip(){
     el('line',{x1:x,y1:150,x2:x,y2:196,stroke:'#a78bfa','stroke-width':2});
     const c=el('circle',{cx:x,cy:173,r:4,fill:'#a78bfa'});
   }
-  T(X(26),142,'nettoyage ~/.zen/tmp · DRAGON · backfill --days 1',{'font-size':11,fill:'#a78bfa'});
+  T(X(26),142,'snapshot · purges · sauvegarde chez les amis · balise 30850',{'font-size':11,fill:'#a78bfa'});
   /* couloir : semaine */
-  T(8,244,'7 JOURS',{'class':'svg-t','font-size':11,fill:'#ff4488'});
+  T(8,244,'SEMAINE',{'class':'svg-t','font-size':11,fill:'#ff4488'});
   el('rect',{x:X(7*24)-4,y:220,width:8,height:46,fill:'#ff4488','fill-opacity':.85});
-  T(X(7*24)+10,236,'redevance NCARD → Capitaine',{'font-size':11,fill:'#ff4488'});
-  T(X(7*24)+10,252,'kind 10002 + kind 3 republiés',{'font-size':11,fill:'#ff4488'});
-  T(X(0)+6,236,'naissance du MULTIPASS',{'font-size':11,fill:'#ff4488'});
+  T(X(7*24)+10,236,'clôture : 3×PAF réglés',{'font-size':11,fill:'#ff4488'});
+  T(X(7*24)+10,252,'surplus en trois tiers (3×1/3)',{'font-size':11,fill:'#ff4488'});
+  T(X(0)+6,236,'arrivée d\'un membre',{'font-size':11,fill:'#ff4488'});
   el('circle',{cx:X(0),cy:243,r:5,fill:'#ff4488'});
   /* fenêtres de confiance */
   function bracket(h0,h1,y,col,label){
@@ -984,17 +1004,17 @@ function drawTooltip(){
     T(X(h1)+8,y+4,label,{'font-size':11,fill:col});
   }
   T(8,296,'FENÊTRES',{'class':'svg-t','font-size':11,fill:'#ffb000'});
-  bracket(24,24+12,282,'#ffb000','12 h : une balise plus vieille est retirée du swarm');
-  bracket(24,24+24,304,'#ffb000','24 h : durée de vie d\'un compte visiteur (roaming)');
-  bracket(24,24+6,326,'#ffb000','6 h : pair en échec suspendu (3 échecs)');
+  bracket(0,192,282,'#ffb000','');T(X(0)+10,272,'8 jours : une balise muette disparaît de l\'annuaire',{'font-size':11,fill:'#ffb000'});
+  bracket(24,24+36,304,'#ffb000','36 h : un bail géographique sans nouvelle est repris');
+  bracket(24,24.5,326,'#ffb000','30 min : balayage RÊVE de la mémoire de BRO');
   bracket(0,H,372,'#ffb000','');
-  T(X(0)+10,360,'9 jours : un capitaine silencieux perd sa clef SSH au cycle suivant',{'font-size':11,fill:'#ffb000'});
+  T(X(0)+10,360,'rattrapage au redémarrage : nuit du jour et de la veille, jusqu\'à 5 semaines',{'font-size':11,fill:'#ffb000'});
   /* curseur "maintenant" */
   const now=el('g',{});
   el('line',{x1:X0,y1:52,x2:X0,y2:384,stroke:'#ffffff','stroke-width':1.5,'stroke-opacity':.9},now);
   el('polygon',{points:(X0-6)+',52 '+(X0+6)+',52 '+X0+',62',fill:'#ffffff'},now);
   el('animateTransform',{attributeName:'transform',type:'translate',from:'0 0',to:(X1-X0)+' 0',dur:'30s',repeatCount:'indefinite'},now);
-  T(450,414,'Le curseur parcourt la fenêtre de neuf jours. Les durées sont celles des scripts (_12345.sh, 20h12.process.sh, DRAGON_p2p_ssh.sh, backfill_constellation.sh).',{'text-anchor':'middle','font-size':11});
+  T(450,414,'Le curseur parcourt la fenêtre de neuf jours. Les durées sont celles du démon (solar_cron, balises, bail géographique, tunnels).',{'text-anchor':'middle','font-size':11});
 })();
 </script>
 <script>
