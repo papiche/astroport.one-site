@@ -127,8 +127,9 @@ body.sp .step-card h3 { color: #7fd67f; }
 body.sp .step-card .num { background: #7fd67f; }
 .step-card p { font-size: 0.85rem; margin-bottom: 0; flex-grow: 1; }
 .step-card ul { list-style: none; margin-top: 1rem; }
-.step-card ul li { font-size: 0.85rem; color: rgba(255,255,255,0.6); margin-bottom: 0.5rem; display: flex; gap: 8px;}
-.step-card ul li::before { content: '→'; color: #00ff88; font-weight: bold; }
+/* Bloc et flèche en retrait (pas de flex : un <strong> deviendrait une colonne et découperait la phrase). */
+.step-card ul li { font-size: 0.85rem; color: rgba(255,255,255,0.6); margin-bottom: 0.5rem; padding-left: 1.3em; text-indent: -1.3em; }
+.step-card ul li::before { content: '→'; color: #00ff88; font-weight: bold; display: inline-block; width: 1.3em; text-indent: 0; }
 body.sp .step-card ul li::before { color: #e8d44d; }
 
 /* ── HIGHLIGHTS & INFO BOXES ── */
@@ -240,7 +241,7 @@ body.sp .subnav-in a:hover,body.sp .subnav-in a.on{border-color:#7fd67f;color:#7
 
 <header class="page-header">
   <h1>NOUS RECRUTONS DES ARMATEURS ET CAPITAINES</h1>
-  <p class="header-sub">Mettez votre matériel dormant au service d'un bien commun. Participez à l'écosystème UPlanet, vos frais de fonctionnement sont remboursés, et formez-vous à la souveraineté numérique.</p>
+  <p class="header-sub">Mettez votre matériel dormant au service d'un bien commun. Participez à l'écosystème UPlanet : vos frais de fonctionnement sont remboursés, vos proches gardent leurs données chez vous, et votre collectif ou votre commerce peut y tenir sa propre monnaie.</p>
 </header>
 
 <div class="sections">
@@ -290,6 +291,17 @@ body.sp .subnav-in a:hover,body.sp .subnav-in a.on{border-color:#7fd67f;color:#7
     </div>
 
     <div class="step-card">
+      <h3><span class="num">☕</span> COMMERÇANT, ASSOCIATION</h3>
+      <p>Une station suffit pour tenir <strong>votre propre monnaie</strong> à côté d'ORIGIN : nom, charte, sigle et logo à vous, au taux commun de 0,1 Ğ1.</p>
+      <span class="huge-val">Votre carte de fidélité</span>
+      <ul>
+        <li>Offrez des portefeuilles à vos clients (QR, lien ou message) : gratuits, ils gardent leur station et leurs données.</li>
+        <li>Imprimez des Ğ1Billets dans votre monnaie : ils s'encaissent en scannant, sans compte.</li>
+        <li>Chaque mouvement est traçable sur la blockchain Ğ1 ; le billet papier garde l'anonymat relatif des espèces.</li>
+      </ul>
+    </div>
+
+    <div class="step-card">
       <h3><span class="num">🍎</span> UTILISATEUR MAC</h3>
       <p>Apple verrouille son écosystème. L'installation native Astroport n'est pas encore 100% compatible macOS. <strong>Mais vous pouvez nous aider !</strong></p>
       <span class="huge-val">Appel à l'aide</span>
@@ -312,7 +324,7 @@ body.sp .subnav-in a:hover,body.sp .subnav-in a.on{border-color:#7fd67f;color:#7
       <tr><td>Participation aux frais (PAF)</td><td>Négociée pour chaque station</td></tr>
       <tr class="hl"><td>Contrôle du remboursement</td><td>PowerJoular (consommation mesurée)</td></tr>
     </table>
-    <p style="margin-top:1rem;font-size:.8rem;opacity:.8;">Base de calcul : <strong>1 Ẑen ≈ 1 €</strong> (mode ẐEN de production UPlanet). En laissant votre GPU au service du réseau (ComfyUI / Ollama pour l'essaim) plutôt qu'en veille, vous participez à un bien commun : la PAF, négociée pour votre station, rembourse vos frais réels, et PowerJoular vérifie que le remboursement correspond à la consommation mesurée.</p>
+    <p style="margin-top:1rem;font-size:.8rem;opacity:.8;">Base de calcul : <strong>1 Ẑ = 1 € de facture remboursée</strong>, quand la dépense sert les activités et la charte de l'UPlanet (la monnaie, elle, vaut 0,1 Ğ1 partout). En laissant votre GPU au service du réseau (ComfyUI / Ollama pour l'essaim) plutôt qu'en veille, vous participez à un bien commun : la PAF, négociée pour votre station, rembourse vos frais réels, et PowerJoular vérifie que le remboursement correspond à la consommation mesurée.</p>
   </div>
 </section>
 
@@ -325,11 +337,11 @@ body.sp .subnav-in a:hover,body.sp .subnav-in a.on{border-color:#7fd67f;color:#7
   <div class="grid-3">
     <div class="step-card" style="background:transparent;">
       <h3 style="color:#fff;">Pas à pas</h3>
-      <p>Vingt modes d'emploi : créer son compte, partager un fichier, mettre la station en ligne, la placer sur la carte, vérifier la visio, gérer ses membres.<br><br><a href="https://papiche.github.io/astroportd/PAS_A_PAS.html" target="_blank" rel="noopener" class="link-hl">Ouvrir les pas à pas →</a></p>
+      <p>Vingt-six modes d'emploi avec captures : créer son compte, partager un fichier, mettre la station en ligne, la placer sur la carte, gérer ses membres, ajouter une UPlanet Ẑen, offrir des portefeuilles, imprimer et encaisser des Ğ1Billets.<br><br><a href="https://papiche.github.io/astroportd/PAS_A_PAS.html" target="_blank" rel="noopener" class="link-hl">Ouvrir les pas à pas →</a></p>
     </div>
     <div class="step-card" style="background:transparent;">
       <h3 style="color:#fff;">Guide du Capitaine</h3>
-      <p>Le « pourquoi » : constellations d'amis, économie en Ẑen, sauvegarde par les proches, plugins.<br><br><a href="https://papiche.github.io/astroportd/GUIDE.html" target="_blank" rel="noopener" class="link-hl">Lire le guide →</a></p>
+      <p>Le « pourquoi » : ORIGIN et les UPlanet Ẑen, économie en Ẑen, sauvegarde par les proches, plugins.<br><br><a href="https://papiche.github.io/astroportd/GUIDE.html" target="_blank" rel="noopener" class="link-hl">Lire le guide →</a></p>
     </div>
     <div class="step-card" style="background:transparent;">
       <h3 style="color:#fff;">Brancher ses appareils</h3>
@@ -356,7 +368,7 @@ body.sp .subnav-in a:hover,body.sp .subnav-in a.on{border-color:#7fd67f;color:#7
 
     <div class="step-card">
       <h3><span class="num">2</span> Initialiser la station</h3>
-      <p>L'assistant <code>astroportd init</code> s'enchaîne : il crée l'identité de la station (clé Y-Level : SSH → IPFS → Ğ1 → NOSTR), vous fait choisir votre UPlanet (ORIGIN pour découvrir, ẐEN pour la coopérative), demande votre nom de domaine et la position de la station. Si les ports 80 et 443 sont libres, <code>astroportd</code> gère lui-même le HTTPS ; sinon il se place derrière votre proxy.</p>
+      <p>L'assistant <code>astroportd init</code> s'enchaîne : il crée l'identité de la station (clé Y-Level : SSH → IPFS → Ğ1 → NOSTR), demande votre nom de domaine et la position de la station. Elle démarre en <strong>ORIGIN</strong>, le commun, et y reste : l'UPlanet de la coopérative (Â) ou celle de votre collectif s'ajoutent ensuite à côté, sans rien déplacer (<code>--join JETON</code> si un Capitaine vous a parrainé). Si les ports 80 et 443 sont libres, <code>astroportd</code> gère lui-même le HTTPS ; sinon il se place derrière votre proxy.</p>
     </div>
 
     <div class="step-card">
@@ -372,7 +384,7 @@ body.sp .subnav-in a:hover,body.sp .subnav-in a.on{border-color:#7fd67f;color:#7
 
   <div class="info-box" style="margin-top: 1.5rem; border-color:#ff4488; background:rgba(255,68,136,0.05);">
     <h4 style="color:#ff4488;">Rejoindre la Constellation</h4>
-    <p>Dès son démarrage, votre station publie toute seule sa <strong>balise</strong> sur le relai de la coopérative : places libres, position approchée (à environ 1 km, jamais votre adresse), puissance. Elle apparaît dans le mode <a href="index.html" class="link-hl">LIVE</a> et les futurs membres de votre quartier la trouvent par le bouton « Rejoindre ». Pour officialiser l'entrée de votre machine et convenir de la PAF, contactez un Capitaine de la constellation (sur NOSTR ou par email à <em>support@qo-op.com</em>). Si vous souhaitez en rester là, vous toucherez vos 1xPAF d'Armateur. Pour aller plus loin, le <a href="capitaine.html" class="link-hl">guide du Capitaine</a> vous accompagne pas à pas.</p>
+    <p>Dès son démarrage, votre station publie toute seule sa <strong>balise</strong> sur le relai de la coopérative : places libres, position approchée (à environ 1 km, jamais votre adresse), puissance. Elle apparaît dans le mode <a href="index.html" class="link-hl">LIVE</a> et les futurs membres de votre quartier la trouvent par le bouton « Rejoindre ». Pour officialiser l'entrée de votre machine et convenir de la PAF, cochez « Ma station est candidate » dans <em>Ma station › Réseau › Constellations</em> (les Capitaines la voient dans l'essaim) ou contactez un Capitaine de la constellation (sur NOSTR ou par email à <em>support@qo-op.com</em>). Si vous souhaitez en rester là, vous toucherez vos 1xPAF d'Armateur. Pour aller plus loin, le <a href="capitaine.html" class="link-hl">guide du Capitaine</a> vous accompagne pas à pas.</p>
   </div>
 </section>
 

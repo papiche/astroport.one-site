@@ -242,7 +242,7 @@ body.sp .subnav-in a:hover,body.sp .subnav-in a.on{border-color:#7fd67f;color:#7
 
 <header class="page-header">
   <h1>GUIDE DU CAPITAINE</h1>
-  <p class="header-sub">Ouvrir sa CoeurBOX au monde avec <strong>astroportd</strong>, un seul programme : installer, ouvrir trois ports, laisser la station gérer son <strong>HTTPS</strong>, brancher les téléphones sur l'<strong>uCloud</strong> chiffré, convenir de sa PAF, puis se voir apparaître en <strong>LIVE</strong> dans la constellation.</p>
+  <p class="header-sub">Ouvrir sa CoeurBOX au monde avec <strong>astroportd</strong>, un seul programme : installer, ouvrir trois ports, laisser la station gérer son <strong>HTTPS</strong>, brancher les téléphones sur l'<strong>uCloud</strong> chiffré, convenir de sa PAF, se voir apparaître en <strong>LIVE</strong> dans la constellation, puis tenir la <strong>monnaie</strong> d'un collectif ou d'un commerce sur la même station.</p>
   <p class="header-sub" style="font-size:.85em;opacity:.8">Besoin du détail, d'un dépannage ou de la vue côté membre ? Le <a class="link-hl" href="https://github.com/papiche/astroportd/blob/main/docs/GUIDE.md" target="_blank" rel="noopener">guide complet</a> couvre tout, et la <a class="link-hl" href="https://github.com/papiche/astroportd/blob/main/docs/BIENVENUE.md" target="_blank" rel="noopener">fiche de bienvenue</a> est à donner à vos membres.</p>
 </header>
 
@@ -254,6 +254,7 @@ body.sp .subnav-in a:hover,body.sp .subnav-in a.on{border-color:#7fd67f;color:#7
   <a href="#ucloud"><b>5</b>uCLOUD</a>
   <a href="#paf"><b>6</b>PAF &amp; ÉNERGIE</a>
   <a href="#live"><b>7</b>LIVE</a>
+  <a href="#monnaies"><b>8</b>MONNAIES</a>
 </div></div>
 
 <!-- ═════════════ 1 · PRINCIPE ═════════════ -->
@@ -287,15 +288,15 @@ body.sp .subnav-in a:hover,body.sp .subnav-in a.on{border-color:#7fd67f;color:#7
     <rect x="560" y="34" width="320" height="50" rx="5" fill="rgba(0,245,255,0.05)" class="stk"/>
     <text x="576" y="56" class="svg-t acc" font-size="13" font-weight="700">NOSTR</text><text x="576" y="74" class="svg-d" font-size="11">messages, vidéos, likes : sans plateforme</text>
     <rect x="560" y="108" width="320" height="50" rx="5" fill="rgba(0,245,255,0.05)" class="stk"/>
-    <text x="576" y="130" class="svg-t acc" font-size="13" font-weight="700">IPFS · uDRIVE</text><text x="576" y="148" class="svg-d" font-size="11">vos fichiers, adressés par leur contenu</text>
+    <text x="576" y="130" class="svg-t acc" font-size="13" font-weight="700">uCLOUD · IPFS</text><text x="576" y="148" class="svg-d" font-size="11">fichiers chiffrés chez vous ; public et partages sur IPFS</text>
     <rect x="560" y="182" width="320" height="50" rx="5" fill="rgba(0,245,255,0.05)" class="stk"/>
-    <text x="576" y="204" class="svg-t acc" font-size="13" font-weight="700">Ğ1 · ẐEN</text><text x="576" y="222" class="svg-d" font-size="11">monnaie libre et unité de compte coopérative</text>
+    <text x="576" y="204" class="svg-t acc" font-size="13" font-weight="700">Ğ1 · ẐEN</text><text x="576" y="222" class="svg-d" font-size="11">monnaie libre ; 1 Ẑ = 0,1 Ğ1 dans toutes les UPlanet</text>
     <text x="450" y="260" text-anchor="middle" class="svg-d" font-size="11">Le Capitaine héberge la passerelle : sa box fait le pont, ses amis n'ont qu'un email à donner.</text>
   </svg>
   </div>
 
   <div class="grid-3">
-    <div class="step-card"><h3>🧭 Votre rôle</h3><p>Le <strong>Capitaine</strong> accueille des MULTIPASS sur sa station, la maintient en ligne et touche une rétribution en échange. Vous pouvez aussi être simple <em>Armateur</em> (l'hébergeur matériel).</p></div>
+    <div class="step-card"><h3>🧭 Votre rôle</h3><p>Le <strong>Capitaine</strong> accueille des MULTIPASS sur sa station, la maintient en ligne et touche une rétribution en échange. Il peut aussi y tenir la monnaie d'un collectif ou d'un commerce (étape 8). Vous pouvez être simple <em>Armateur</em> (l'hébergeur matériel).</p></div>
     <div class="step-card"><h3>💶 Votre PAF</h3><p>Chaque station apportée se voit attribuer une <strong>Participation Aux Frais</strong>, négociée avec la constellation, qui rembourse ses frais réels (étape 6).</p></div>
     <div class="step-card"><h3>👀 Votre visibilité</h3><p>Votre station publie seule sa <strong>balise</strong> : places libres, position approchée, puissance. En mode <strong>LIVE</strong>, toute la constellation la voit, et les futurs membres de votre quartier la trouvent (étape 7).</p></div>
   </div>
@@ -312,7 +313,7 @@ body.sp .subnav-in a:hover,body.sp .subnav-in a.on{border-color:#7fd67f;color:#7
   <div class="prog"><i id="prog-bar"></i></div>
   <ul class="check" id="check">
     <li data-k="ad-install"><input type="checkbox"><div>astroportd est installé sur la CoeurBOX <small>Une ligne, sans Docker ni droits administrateur (page <a class="link-hl" href="install.html#procedure">Nous recrutons</a>) : <code>curl -fsSL https://raw.githubusercontent.com/papiche/astroportd/main/install.sh | bash</code></small></div></li>
-    <li data-k="ad-init"><input type="checkbox"><div>L'assistant <code>astroportd init</code> est passé <small>Identité Y-Level de la station, choix de l'UPlanet (ORIGIN ou ẐEN), nom de domaine, position de la station, visio.</small></div></li>
+    <li data-k="ad-init"><input type="checkbox"><div>L'assistant <code>astroportd init</code> est passé <small>Identité Y-Level de la station, nom de domaine, position, visio. La station démarre en <strong>ORIGIN</strong>, le commun : elle y reste, et ajoute plus tard les UPlanet Ẑen de votre choix (étape 8).</small></div></li>
     <li data-k="ip"><input type="checkbox"><div>La CoeurBOX a une adresse IP locale fixe <small>Dans l'interface de votre box : réservez l'adresse (bail DHCP statique) pour que les redirections ne cassent pas au redémarrage.</small></div></li>
     <li data-k="ad-dom"><input type="checkbox"><div>Mon nom de domaine pointe vers l'IP publique de ma box <small>Un seul enregistrement DNS <code>A</code> suffit (par exemple <code>station.mondomaine.fr</code>) : application, relai NOSTR et uCloud partagent la même adresse.</small></div></li>
     <li data-k="ad-ports"><input type="checkbox"><div>Les ports 80, 443 et 4101 sont redirigés vers la CoeurBOX <small>Voir l'étape 3.</small></div></li>
@@ -320,6 +321,7 @@ body.sp .subnav-in a:hover,body.sp .subnav-in a.on{border-color:#7fd67f;color:#7
     <li data-k="ad-captain"><input type="checkbox"><div>Mon compte de Capitaine est créé <small>Page <code>/welcome</code> de la station, avec le code d'installation écrit dans le journal (étape 4).</small></div></li>
     <li data-k="paf"><input type="checkbox"><div>Ma PAF est convenue avec la constellation <small>Voir l'étape 6.</small></div></li>
     <li data-k="live"><input type="checkbox"><div>Je me vois en LIVE dans la constellation <small>Voir l'étape 7.</small></div></li>
+    <li data-k="zen"><input type="checkbox"><div>Ma station tient une UPlanet Ẑen (facultatif) <small>Celle de la coopérative (Â) ou la caisse de mon collectif, ajoutée à côté d'ORIGIN : voir l'étape 8.</small></div></li>
   </ul>
 </section>
 
@@ -394,7 +396,7 @@ body.sp .subnav-in a:hover,body.sp .subnav-in a.on{border-color:#7fd67f;color:#7
   <div class="cmd">astroportd serve --db ~/.zen/astroportd/uplanet.db --blobs ~/.zen/astroportd/blobs \
   --domain station.mondomaine.fr --acme-email moi@mondomaine.fr \
   --p2p-listen /ip4/0.0.0.0/tcp/4101 --lat 45.76 --lon 4.84<button class="cp" type="button">COPIER</button></div>
-  <p>En UPlanet ẐEN, ajoutez <code>--swarm-key ./swarm.key</code>. La position (<code>--lat</code>, <code>--lon</code>) règle l'entretien de nuit sur le soleil (20h12) et place votre station sur la carte, arrondie à environ 1 km.</p>
+  <p>Pour servir aussi une ou plusieurs UPlanet Ẑen, la station passe en <strong>multi-constellations</strong> (<code>astroportd planes</code>, un seul processus) : tout se règle depuis <em>Ma station › Réseau › Constellations</em> (étape 8). La position (<code>--lat</code>, <code>--lon</code>) règle l'entretien de nuit sur le soleil (20h12) et place votre station sur la carte, arrondie à environ 1 km.</p>
 
   <h3 class="sub">B · Qu'elle démarre toute seule</h3>
   <div class="cmd">astroportd init --systemd
@@ -436,8 +438,8 @@ loginctl enable-linger "$USER"<button class="cp" type="button">COPIER</button></
   <p>C'est ce service qui permet à <strong>vous-même et à vos amis</strong> de sauvegarder et synchroniser leur smartphone (photos, contacts, agenda, documents) <strong>à un endroit connu et sûr</strong> : votre CoeurBOX, plutôt que chez un géant du numérique. Il est <strong>intégré à astroportd</strong> : pas de NextCloud à installer, pas de conteneur, pas de port en plus.</p>
 
   <div class="grid-3">
-    <div class="step-card"><h3>📱 Pour qui ?</h3><p>Chaque MULTIPASS hébergé sur votre station a son uCloud : vous, votre famille, vos amis. Ils s'inscrivent sur <code>/register</code>, ou vous les invitez par un lien.</p></div>
-    <div class="step-card"><h3>🔒 Chiffré</h3><p>Les fichiers sont <strong>chiffrés</strong> sur le disque de la station. Photos avec reconnaissance des visages (FaceCloud), partage entre amis, sauvegarde privée chez un ami.</p></div>
+    <div class="step-card"><h3>📱 Pour qui ?</h3><p>Chaque MULTIPASS hébergé sur votre station a son uCloud : vous, votre famille, vos amis. Ils s'inscrivent sur <code>/register</code>, ou vous les invitez par un lien. Le uCloud vit sur <strong>ORIGIN</strong> (ou sur l'UPlanet <strong>Â</strong> de la coopérative) : une UPlanet Ẑen de collectif tient des comptes, pas de fichiers.</p></div>
+    <div class="step-card"><h3>🔒 Chiffré</h3><p>Les fichiers sont <strong>chiffrés</strong> sur le disque de la station. Seuls ce que le membre rend public ou partage passe sur IPFS ; le privé ne sort que chiffré, vers les amis qui le gardent (sauvegarde k-sur-n). Photos avec reconnaissance des visages (FaceCloud), partage entre amis.</p></div>
     <div class="step-card"><h3>🚪 Quelle porte ?</h3><p>La même adresse que la station, en HTTPS : <strong>WebDAV</strong> pour les fichiers, <strong>CardDAV</strong> pour les contacts, <strong>CalDAV</strong> pour l'agenda.</p></div>
   </div>
 
@@ -474,7 +476,7 @@ cd astroportd-plugins/energy &amp;&amp; ./install.sh --solar<button class="cp" t
     <label>MA PAF (Ẑ/SEMAINE)<input id="c-p" type="number" min="0" step="1" value="14"></label>
   </div>
   <div class="out" id="calc-out"></div>
-  <p class="figcap" style="padding:0;border:0;">Base : 1 Ẑen ≈ 1 € en mode ẐEN de production. Un Raspberry Pi tourne autour de quelques watts ; un PC de jeu avec carte graphique monte à plusieurs dizaines de watts en moyenne (exemple chiffré sur la page <a class="link-hl" href="install.html">Nous recrutons</a>).</p>
+  <p class="figcap" style="padding:0;border:0;">Base : la PAF se rembourse sur facture, <strong>1 Ẑ = 1 € de facture remboursée</strong> quand la dépense sert les activités et la charte de l'UPlanet (la monnaie, elle, vaut 0,1 Ğ1 partout). Un Raspberry Pi tourne autour de quelques watts ; un PC de jeu avec carte graphique monte à plusieurs dizaines de watts en moyenne (exemple chiffré sur la page <a class="link-hl" href="install.html">Nous recrutons</a>).</p>
 </section>
 
 <hr>
@@ -500,6 +502,41 @@ cd astroportd-plugins/energy &amp;&amp; ./install.sh --solar<button class="cp" t
     </table></div>
   </div>
   <p class="figcap" style="padding:.6rem 0 0;border:0;">PLACES : MULTIPASS hébergés / places prévues (∞ : sans limite annoncée). CONSO. : puissance moyenne sur 30 jours et énergie du jour (PowerJoular). SOLAIRE : puissance et énergie du jour (Victron). « — » : la station n'a pas le plugin energy. LOGICIEL : <code>astroportd/…</code> ou l'ancien Astroport.ONE. Pour la vue 3D de la constellation, utilisez le bouton <b>LIVE</b> de la <a class="link-hl" href="index.html">page d'accueil</a>.</p>
+</section>
+
+<hr>
+
+<!-- ═════════════ 8 · MONNAIES ═════════════ -->
+<section class="sec" id="monnaies">
+  <div class="sec-label">// ÉTAPE 8 · PLUSIEURS MONNAIES, UNE STATION</div>
+  <h2>TENIR LA MONNAIE D'UN COLLECTIF OU D'UN COMMERCE</h2>
+  <div class="sep"></div>
+  <p>Votre station reste <strong>ORIGIN</strong> : vos membres y gardent leurs fichiers, leurs amis et leurs partages. À côté, elle peut tenir une ou plusieurs <strong>UPlanet Ẑen</strong>, chacune avec son nom, sa charte, son sigle, son logo et sa <code>swarm.key</code> : celle de la coopérative (<strong>Â</strong>, « Âstro »), celle d'une association, ou celle de votre commerce. Le taux est le même partout : <strong>1 Ẑ = 0,1 Ğ1</strong>, et chaque mouvement s'inscrit sur la blockchain Ğ1.</p>
+
+  <div class="tabwrap"><table class="t">
+    <tr><th>UPLANET</th><th>À QUOI ELLE SERT</th><th>FICHIERS DES MEMBRES</th><th>DOMAINE</th></tr>
+    <tr><td class="m">ORIGIN</td><td>Le commun ouvert : toute station y démarre et y reste.</td><td>hébergés</td><td>oui</td></tr>
+    <tr><td class="m">Â · Âstro</td><td>La coopérative : héberge le uCloud et assure le stockage, en constellation privée.</td><td>hébergés</td><td>oui</td></tr>
+    <tr><td class="m">Toute autre</td><td>Une <strong>caisse</strong> de collectif, d'association ou de commerçant : elle tient des comptes.</td><td>sur ORIGIN</td><td>facultatif</td></tr>
+  </table></div>
+
+  <div class="grid-3">
+    <div class="step-card"><h3><span class="num">1</span> Ajouter l'UPlanet</h3><p>Dans <em>Ma station › Réseau › Constellations</em> : <strong>Rejoindre</strong> avec le jeton de parrainage reçu d'un Capitaine, ou <strong>Fonder</strong> la vôtre. Rien ne déménage. <a class="link-hl" href="https://papiche.github.io/astroportd/PAS_A_PAS.html#m21" target="_blank" rel="noopener">Mode d'emploi 21 →</a></p></div>
+    <div class="step-card"><h3><span class="num">2</span> Prendre la barre</h3><p>Un bouton, et vous en devenez le Capitaine <strong>avec la même adresse</strong> ; ses codes s'affichent une fois. Logo, site et charte se règlent dans sa configuration coopérative (le sigle « Â » est réservé à la coopérative).</p></div>
+    <div class="step-card"><h3><span class="num">3</span> Parrainer à votre tour</h3><p><strong>Parrainer une station</strong> donne un jeton à usage unique, valable 24 h. Une station peut aussi se dire <strong>candidate</strong> : elle apparaît dans l'essaim, avec « Écrire au Capitaine ».</p></div>
+  </div>
+
+  <h3 class="sub">Ce que la monnaie permet, depuis ORIGIN</h3>
+  <div class="grid-3">
+    <div class="step-card"><h3>👛 Offrir des portefeuilles</h3><p>Une carte de fidélité, mais tenue par vous et gratuite pour vos clients : QR, lien ou message. Chacun l'accepte depuis <strong>sa</strong> station, avec l'adresse de son MULTIPASS, et voit son solde dans <em>Mes Ẑen</em>. <a class="link-hl" href="https://papiche.github.io/astroportd/PAS_A_PAS.html#m22" target="_blank" rel="noopener">Modes d'emploi 22 et 23 →</a></p></div>
+    <div class="step-card"><h3>🧾 Imprimer des Ğ1Billets</h3><p>Six billets par page, dans la monnaie de votre choix (« 20 Âstro »). N'importe qui les encaisse en scannant, sans compte ni application : l'anonymat relatif des espèces. Sans domaine, leur QR passe par l'adresse d'ORIGIN. <a class="link-hl" href="https://papiche.github.io/astroportd/PAS_A_PAS.html#m24" target="_blank" rel="noopener">Modes d'emploi 24 et 25 →</a></p></div>
+    <div class="step-card"><h3>🏠 Faire régler un espace</h3><p>Le uCloud d'un membre reste sur ORIGIN, mais sa participation hebdomadaire peut être prélevée sur son compte Ẑen (« Réglé en Âstro »), à la même adresse. Un retard ne coupe rien. <a class="link-hl" href="https://papiche.github.io/astroportd/PAS_A_PAS.html#m26" target="_blank" rel="noopener">Mode d'emploi 26 →</a></p></div>
+  </div>
+
+  <div class="info-box">
+    <h4>UN COMMERÇANT, UNE STATION</h4>
+    <p>Une seule machine suffit : ORIGIN pour les fichiers et les amis, votre UPlanet pour les comptes de la boutique. Ses bons et ses portefeuilles s'utilisent en magasin, sur le réseau local ; un domaine d'accès est possible, pas obligatoire. La valeur reste dans le quartier, et vos clients gardent leurs données.</p>
+  </div>
 </section>
 
 <footer>
