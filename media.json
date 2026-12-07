@@ -1,14 +1,104 @@
 [
 {
-  "url": "video/Astroport.mp4",
+  "url": "video/01-astroportd-reseau.mp4",
   "type": "video",
-  "title": "Astroport"
+  "title": "01-astroportd-reseau"
 }
 ,
 {
-  "url": "video/FluffyRabbitStamping.mp4",
+  "url": "video/02-astroportd-social.mp4",
   "type": "video",
-  "title": "FluffyRabbitStamping"
+  "title": "02-astroportd-social"
+}
+,
+{
+  "url": "video/03-astroportd-ucloud.mp4",
+  "type": "video",
+  "title": "03-astroportd-ucloud"
+}
+,
+{
+  "url": "video/04-astroportd-astro-zen.mp4",
+  "type": "video",
+  "title": "04-astroportd-astro-zen"
+}
+,
+{
+  "url": "video/05-astroportd-mon-cloud.mp4",
+  "type": "video",
+  "title": "05-astroportd-mon-cloud"
+}
+,
+{
+  "url": "video/06-astroportd-mes-premiers-astro.mp4",
+  "type": "video",
+  "title": "06-astroportd-mes-premiers-astro"
+}
+,
+{
+  "url": "video/07-astroportd-armateur-et-capitaine.mp4",
+  "type": "video",
+  "title": "07-astroportd-armateur-et-capitaine"
+}
+,
+{
+  "url": "video/08-astroportd-frais-et-travail-astro.mp4",
+  "type": "video",
+  "title": "08-astroportd-frais-et-travail-astro"
+}
+,
+{
+  "url": "video/09-astroportd-photos-bois-jolan.mp4",
+  "type": "video",
+  "title": "09-astroportd-photos-bois-jolan"
+}
+,
+{
+  "url": "video/10-astroportd-atelier-bambou.mp4",
+  "type": "video",
+  "title": "10-astroportd-atelier-bambou"
+}
+,
+{
+  "url": "video/15-astroportd-3d-publier.mp4",
+  "type": "video",
+  "title": "15-astroportd-3d-publier"
+}
+,
+{
+  "url": "video/16-astroportd-3d-remixer.mp4",
+  "type": "video",
+  "title": "16-astroportd-3d-remixer"
+}
+,
+{
+  "url": "video/17-astroportd-3d-transmettre.mp4",
+  "type": "video",
+  "title": "17-astroportd-3d-transmettre"
+}
+,
+{
+  "url": "video/18-astroportd-3d-soutenir.mp4",
+  "type": "video",
+  "title": "18-astroportd-3d-soutenir"
+}
+,
+{
+  "url": "video/19-astroportd-3d-cooperer.mp4",
+  "type": "video",
+  "title": "19-astroportd-3d-cooperer"
+}
+,
+{
+  "url": "video/20-astroportd-combien-arrive.mp4",
+  "type": "video",
+  "title": "20-astroportd-combien-arrive"
+}
+,
+{
+  "url": "video/Astroport.mp4",
+  "type": "video",
+  "title": "Astroport"
 }
 ,
 {
@@ -18,21 +108,21 @@
 }
 ,
 {
-  "url": "video/clic_cookie.mp4",
-  "type": "video",
-  "title": "clic_cookie"
+  "url": "pdf/Astroport_Decouvrir-astroportd_media.pdf",
+  "type": "pdf",
+  "title": "Astroport_Decouvrir-astroportd_media"
 }
 ,
 {
-  "url": "pdf/Astroport.ONE_Sovereign_P2P_Swarm.pdf",
+  "url": "pdf/Astroport_UPlanet-ORIGIN-MULTIPASS.pdf",
   "type": "pdf",
-  "title": "Astroport.ONE_Sovereign_P2P_Swarm"
+  "title": "Astroport_UPlanet-ORIGIN-MULTIPASS"
 }
 ,
 {
-  "url": "pdf/Astroport_Digital_Sovereignty.pdf",
+  "url": "pdf/Digital_Sovereignty.pdf",
   "type": "pdf",
-  "title": "Astroport_Digital_Sovereignty"
+  "title": "Digital_Sovereignty"
 }
 ,
 {
@@ -45,6 +135,12 @@
   "url": "pdf/Sovereign_Internet_Manifesto.pdf",
   "type": "pdf",
   "title": "Sovereign_Internet_Manifesto"
+}
+,
+{
+  "url": "pdf/Sovereign_P2P_Swarm.pdf",
+  "type": "pdf",
+  "title": "Sovereign_P2P_Swarm"
 }
 ,
 {
